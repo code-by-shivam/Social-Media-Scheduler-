@@ -276,7 +276,7 @@ async def assign_campaign_members_endpoint(
         metadata={"membership_ids": [str(mid) for mid in payload.membership_ids]},
     )
     await db.commit()
-    assigned_user_ids = [m.user_id for m in valid_memberships if m.user_id != current_user.id]
+    assigned_user_ids = [m.user_id for m in mems if m.user_id != current_user.id]
     if assigned_user_ids:
         await notify_safely(
             db,

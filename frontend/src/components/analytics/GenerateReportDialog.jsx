@@ -60,7 +60,7 @@ export default function GenerateReportDialog({
   const can = (k) => isOwner || permSet.has(k);
 
   const allowedReportTypes = useMemo(
-    () => REPORT_TYPES.filter((rt) => rt.requiredPerms.every((p) => can(p))),
+    () => REPORT_TYPES.filter((rt) => rt.requiredPerms.every((p) => isOwner || permSet.has(p))),
     [isOwner, permSet]
   );
 

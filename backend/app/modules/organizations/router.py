@@ -1,6 +1,7 @@
 import uuid
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, Response, UploadFile, status
+from fastapi.encoders import jsonable_encoder
 from fastapi.responses import FileResponse
 from pydantic import ValidationError
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -41,8 +42,9 @@ org_router = APIRouter(prefix="/organizations", tags=["Organizations"])
 async def _parse_org_create_request(
     request: Request,
 ) -> tuple[OrganizationCreateRequest, ValidatedImage | None]:
-    content_type = request.headers.get("content-type", "")
-    if "multipart/form-data" in content_type:
+    content_type = request.headers.get("content-type", "").lower()
+    media_type = content_type.split(";", 1)[0].strip()
+    if media_type == "multipart/form-data":
         form = await request.form()
         raw_payload = {
             "name": form.get("name"),
@@ -58,16 +60,32 @@ async def _parse_org_create_request(
             if isinstance(logo_file, StarletteUploadFile) and logo_file.filename
             else None
         )
-    else:
-        raw_payload = await request.json()
+    elif not media_type or media_type == "application/json" or media_type.endswith("+json"):
+        try:
+            raw_payload = await request.json()
+        except (ValueError, UnicodeDecodeError) as exc:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Malformed or empty JSON request body.",
+            ) from exc
+        if not isinstance(raw_payload, dict):
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="JSON request body must be an object.",
+            )
         validated_logo = None
+    else:
+        raise HTTPException(
+            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+            detail="Unsupported Content-Type. Expected application/json or multipart/form-data.",
+        )
 
     try:
         payload = OrganizationCreateRequest.model_validate(raw_payload)
     except ValidationError as exc:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=exc.errors(),
+            detail=jsonable_encoder(exc.errors(), custom_encoder={Exception: str}),
         ) from exc
     return payload, validated_logo
 

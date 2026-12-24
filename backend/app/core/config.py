@@ -21,8 +21,8 @@ class Settings(BaseSettings):
         "postgresql+psycopg://socialpilot_user:replace_with_local_password"
         "@localhost:5432/socialpilot_db"
     )
-    DB_POOL_SIZE: int = 5
-    DB_MAX_OVERFLOW: int = 10
+    DB_POOL_SIZE: int = 10
+    DB_MAX_OVERFLOW: int = 20
     DB_POOL_TIMEOUT: int = 30
     DB_POOL_RECYCLE: int = 1800
 
@@ -228,6 +228,8 @@ class Settings(BaseSettings):
                 )
             if not self.AUTH_COOKIE_SECURE:
                 raise ValueError("AUTH_COOKIE_SECURE must be true in production.")
+            if "*" in self.csrf_allowed_origins:
+                raise ValueError("Wildcard CORS/CSRF origins are forbidden in production.")
         return self
 
     model_config = SettingsConfigDict(

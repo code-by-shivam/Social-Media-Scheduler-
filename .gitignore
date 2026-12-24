@@ -1,15 +1,16 @@
 # Environment variables
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
-# OS / Editor
+# OS / Editor / IDE
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 *.swp
 *.swo
+*.iml
 
 # Logs
 *.log
@@ -23,9 +24,27 @@ node_modules/
 dist/
 build/
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
+
+# Cache & Test-generated artifacts
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vitest/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
+playwright-report/
+test-results/
+*.junit.xml
+
+# Local database backups & runtime media
+*.dump
+*.sql
+*.bak
+backups/
+backend/media/

@@ -1,0 +1,20 @@
+services:
+  postgres:
+    ports: !reset []
+
+  redis:
+    ports: !reset []
+
+  backend:
+    ports: !reset []
+    environment:
+      APP_ENV: production
+      DEBUG: "false"
+      AUTH_COOKIE_SECURE: "true"
+      FRONTEND_URL: ${FRONTEND_URL:?FRONTEND_URL is required in production}
+      FRONTEND_PUBLIC_URL: ${FRONTEND_PUBLIC_URL:-${FRONTEND_URL}}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY must be set in production}
+
+  nginx:
+    ports:
+      - "${NGINX_PORT:-80}:80"

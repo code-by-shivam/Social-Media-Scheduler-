@@ -5,6 +5,7 @@ import secrets
 import uuid
 
 from fastapi import HTTPException, status
+from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
@@ -25,6 +26,8 @@ from app.modules.notifications.models import (
 )
 from app.modules.notifications.triggers import notify_safely
 from app.modules.organizations.dependencies import OrgContext
+from app.modules.permissions.models import MembershipPermission
+from app.modules.social_accounts.models import SocialAccountAssignment
 from app.modules.organizations.models import (
     MemberClassification,
     Membership,
@@ -610,6 +613,15 @@ class OrganizationService:
 
         old_status = str(target.status)
         target.status = MembershipStatus.REMOVED
+        await self.db.execute(
+            delete(MembershipPermission).where(MembershipPermission.membership_id == target.id)
+        )
+        await self.db.execute(
+            delete(SocialAccountAssignment).where(
+                SocialAccountAssignment.organization_id == ctx.organization.id,
+                SocialAccountAssignment.membership_id == target.id,
+            )
+        )
         await self.audit.record_organization_event(
             organization_id=ctx.organization.id,
             actor_id=ctx.auth.user.id,
@@ -627,23 +639,22 @@ class OrganizationService:
         )
         await self.db.commit()
         await invalidate_membership_permission_cache(ctx.organization.id, target.id)
-        if new_status == MembershipStatus.SUSPENDED:
-            await notify_safely(
-                self.db,
-                organization_id=ctx.organization.id,
-                recipient_user_ids=[target.user_id],
-                actor_user_id=ctx.auth.user.id,
-                event_id=f"team:membership_suspended:{target.id}:{uuid.uuid4()}",
-                notification_type=NotificationType.MEMBERSHIP_DEACTIVATED,
-                category=NotificationCategory.TEAM_MANAGEMENT,
-                severity=NotificationSeverity.WARNING,
-                title="Workspace membership suspended",
-                message=f"Your membership in {ctx.organization.name} was suspended.",
-                resource_type="organization",
-                resource_id=str(ctx.organization.id),
-                skip_org_membership_check=True,
-                commit_and_broadcast=True,
-            )
+        await notify_safely(
+            self.db,
+            organization_id=ctx.organization.id,
+            recipient_user_ids=[target.user_id],
+            actor_user_id=ctx.auth.user.id,
+            event_id=f"team:membership_removed:{target.id}:{uuid.uuid4()}",
+            notification_type=NotificationType.MEMBERSHIP_DEACTIVATED,
+            category=NotificationCategory.TEAM_MANAGEMENT,
+            severity=NotificationSeverity.WARNING,
+            title="Workspace membership removed",
+            message=f"Your membership in {ctx.organization.name} was removed.",
+            resource_type="organization",
+            resource_id=str(ctx.organization.id),
+            skip_org_membership_check=True,
+            commit_and_broadcast=True,
+        )
 
 
     async def provision_member(

@@ -1,7 +1,7 @@
 """add_notifications_tables
 
 Revision ID: d4e5f6a7b8c9
-Revises: 028fd8547604
+Revises: c7d8e9f0a1b2
 Create Date: 2026-12-23 09:30:00.000000
 
 """
@@ -13,7 +13,7 @@ from sqlalchemy.dialects import postgresql
 
 # revision identifiers, used by Alembic.
 revision: str = "d4e5f6a7b8c9"
-down_revision: Union[str, Sequence[str], None] = "028fd8547604"
+down_revision: Union[str, Sequence[str], None] = "c7d8e9f0a1b2"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

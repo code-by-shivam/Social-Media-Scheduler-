@@ -376,3 +376,71 @@ def test_notifications_websocket_rejects_revoked_or_missing_membership():
                 f"/api/v1/ws/notifications?token={token}&organization_id={oid}"
             ):
                 pass
+
+
+@pytest.mark.anyio
+async def test_resolve_social_account_managers_uses_membership_join_and_deduplicates():
+    from app.modules.notifications.recipients import resolve_social_account_managers
+    from app.modules.organizations.models import Membership, MembershipRole, MembershipStatus
+
+    org_id = uuid.uuid4()
+    account_id = uuid.uuid4()
+    owner_uid = uuid.uuid4()
+    admin_uid = uuid.uuid4()
+    assigned_member_uid = uuid.uuid4()
+    unassigned_member_uid = uuid.uuid4()
+
+    db = AsyncMock()
+    assigned_result = MagicMock()
+    assigned_scalars = MagicMock()
+    assigned_scalars.all.return_value = [assigned_member_uid, owner_uid]
+    assigned_result.scalars.return_value = assigned_scalars
+    db.execute = AsyncMock(return_value=assigned_result)
+
+    owner_mem = Membership(
+        id=uuid.uuid4(),
+        organization_id=org_id,
+        user_id=owner_uid,
+        role=MembershipRole.OWNER,
+        status=MembershipStatus.ACTIVE,
+    )
+    admin_mem = Membership(
+        id=uuid.uuid4(),
+        organization_id=org_id,
+        user_id=admin_uid,
+        role=MembershipRole.ADMIN,
+        status=MembershipStatus.ACTIVE,
+    )
+    assigned_mem = Membership(
+        id=uuid.uuid4(),
+        organization_id=org_id,
+        user_id=assigned_member_uid,
+        role=MembershipRole.MEMBER,
+        status=MembershipStatus.ACTIVE,
+    )
+    unassigned_mem = Membership(
+        id=uuid.uuid4(),
+        organization_id=org_id,
+        user_id=unassigned_member_uid,
+        role=MembershipRole.MEMBER,
+        status=MembershipStatus.ACTIVE,
+    )
+
+    with patch(
+        "app.modules.notifications.recipients.get_active_org_memberships",
+        AsyncMock(
+            return_value=[
+                (owner_mem, set()),
+                (admin_mem, {"social_accounts.manage"}),
+                (assigned_mem, set()),
+                (unassigned_mem, set()),
+            ]
+        ),
+    ):
+        recipients = await resolve_social_account_managers(
+            db,
+            org_id,
+            social_account_id=account_id,
+        )
+
+    assert recipients == [owner_uid, admin_uid, assigned_member_uid]

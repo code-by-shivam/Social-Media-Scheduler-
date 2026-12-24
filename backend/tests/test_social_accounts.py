@@ -380,6 +380,9 @@ async def test_reconnect_identity_mismatch_and_disconnect_shared_revocation() ->
         assert existing.connected_account_id == "ca_shared"
 
         # Disconnect when another target shares ca_shared -> does NOT revoke provider connection
+        db_res = MagicMock()
+        db_res.scalars.return_value.all.return_value = []
+        db.execute = AsyncMock(return_value=db_res)
         svc.repo.count_active_by_connected_account_id = AsyncMock(return_value=1)
         await svc.disconnect_account(owner_ctx, existing.id)
         integration.revoke_connected_account.assert_not_called()

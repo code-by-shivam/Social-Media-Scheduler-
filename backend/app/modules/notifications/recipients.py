@@ -119,9 +119,16 @@ async def resolve_social_account_managers(
     if social_account_id is not None:
         rows = (
             await db.execute(
-                select(SocialAccountAssignment.user_id).where(
+                select(Membership.user_id)
+                .join(
+                    SocialAccountAssignment,
+                    SocialAccountAssignment.membership_id == Membership.id,
+                )
+                .where(
                     SocialAccountAssignment.organization_id == organization_id,
                     SocialAccountAssignment.social_account_id == social_account_id,
+                    Membership.organization_id == organization_id,
+                    Membership.status == MembershipStatus.ACTIVE,
                 )
             )
         ).scalars().all()
@@ -156,7 +163,14 @@ async def resolve_campaign_recipients(
     ).scalar_one_or_none()
     assigned_rows = (
         await db.execute(
-            select(CampaignMember.user_id).where(CampaignMember.campaign_id == campaign_id)
+            select(Membership.user_id)
+            .join(CampaignMember, CampaignMember.membership_id == Membership.id)
+            .where(
+                CampaignMember.campaign_id == campaign_id,
+                CampaignMember.organization_id == organization_id,
+                Membership.organization_id == organization_id,
+                Membership.status == MembershipStatus.ACTIVE,
+            )
         )
     ).scalars().all()
 

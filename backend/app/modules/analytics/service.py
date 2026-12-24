@@ -635,7 +635,7 @@ async def get_analytics_overview(
         db, org_ctx, account_ids=account_ids, campaign_id=campaign_id
     )
     cache_params = {
-        "user": str(org_ctx.auth.user_id),
+        "user": str(org_ctx.auth.user.id),
         "role": org_ctx.membership.role.value,
         "date_from": date_from.isoformat(),
         "date_to": date_to.isoformat(),
@@ -944,7 +944,7 @@ async def get_post_analytics_detail(
     post_targets = [r for r in rows if r.post_id == post_id]
     if org_ctx.membership.role == MembershipRole.MEMBER:
         allowed_campaign_ids = await get_authorized_campaign_ids(db, org_ctx)
-        is_author = post.created_by == org_ctx.auth.user_id
+        is_author = post.created_by == org_ctx.auth.user.id
         in_allowed_campaign = (
             post.campaign_id is not None
             and allowed_campaign_ids is not None
@@ -1328,7 +1328,7 @@ async def request_manual_refresh(
                 period_end=today,
                 error_code="CONNECTION_REQUIRED",
                 error_message="Account connection is inactive or requires reconnection.",
-                triggered_by=org_ctx.auth.user_id,
+                triggered_by=org_ctx.auth.user.id,
             )
             db.add(job)
             created_jobs.append(job)
@@ -1368,7 +1368,7 @@ async def request_manual_refresh(
             period_start=period_start,
             period_end=today,
             next_eligible_at=next_eligible,
-            triggered_by=org_ctx.auth.user_id,
+            triggered_by=org_ctx.auth.user.id,
         )
         db.add(job)
         created_jobs.append(job)
@@ -1377,7 +1377,7 @@ async def request_manual_refresh(
     await log_organization_event(
         db,
         organization_id=org_ctx.organization.id,
-        actor_user_id=org_ctx.auth.user_id,
+        actor_user_id=org_ctx.auth.user.id,
         action=OrganizationAuditEventType.ANALYTICS_SYNC_REQUESTED,
         resource_type="analytics_sync",
         resource_id=str(created_jobs[0].id) if created_jobs else None,
@@ -1922,7 +1922,7 @@ async def create_report(
         selected_metrics=payload.selected_metrics,
         include_comparison=payload.include_comparison,
         snapshot_data_json=snapshot,
-        generated_by=org_ctx.auth.user_id,
+        generated_by=org_ctx.auth.user.id,
         expires_at=datetime.now(timezone.utc) + timedelta(days=settings.REPORTS_RETENTION_DAYS),
     )
     db.add(report)
@@ -1930,7 +1930,7 @@ async def create_report(
     await log_organization_event(
         db,
         organization_id=org_ctx.organization.id,
-        actor_user_id=org_ctx.auth.user_id,
+        actor_user_id=org_ctx.auth.user.id,
         action=OrganizationAuditEventType.REPORT_GENERATED,
         resource_type="analytics_report",
         resource_id=str(report.id),
@@ -2065,7 +2065,7 @@ async def _ensure_report_access(
         return perms
 
     if org_ctx.membership.role == MembershipRole.MEMBER and require_owner_for_member:
-        if report.generated_by != org_ctx.auth.user_id:
+        if report.generated_by != org_ctx.auth.user.id:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="You can only access reports you generated.",
@@ -2121,7 +2121,7 @@ async def list_reports(
         .where(AnalyticsReport.organization_id == org_ctx.organization.id)
     )
     if org_ctx.membership.role == MembershipRole.MEMBER:
-        stmt = stmt.where(AnalyticsReport.generated_by == org_ctx.auth.user_id)
+        stmt = stmt.where(AnalyticsReport.generated_by == org_ctx.auth.user.id)
     elif org_ctx.membership.role == MembershipRole.ADMIN and "reports.organization.read" not in perms:
         stmt = stmt.where(AnalyticsReport.report_type != ReportType.ORGANIZATION_PERFORMANCE)
 
@@ -2195,7 +2195,7 @@ async def get_report_for_download(
     await log_organization_event(
         db,
         organization_id=org_ctx.organization.id,
-        actor_user_id=org_ctx.auth.user_id,
+        actor_user_id=org_ctx.auth.user.id,
         action=OrganizationAuditEventType.REPORT_DOWNLOADED,
         resource_type="analytics_report",
         resource_id=str(report.id),
@@ -2259,7 +2259,7 @@ async def delete_report(
     ).scalar_one_or_none()
     if report is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Report not found.")
-    if org_ctx.membership.role == MembershipRole.MEMBER and report.generated_by != org_ctx.auth.user_id:
+    if org_ctx.membership.role == MembershipRole.MEMBER and report.generated_by != org_ctx.auth.user.id:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Members can only delete their own reports.",
@@ -2269,7 +2269,7 @@ async def delete_report(
     await log_organization_event(
         db,
         organization_id=org_ctx.organization.id,
-        actor_user_id=org_ctx.auth.user_id,
+        actor_user_id=org_ctx.auth.user.id,
         action=OrganizationAuditEventType.REPORT_DELETED,
         resource_type="analytics_report",
         resource_id=str(report_id),

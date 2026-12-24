@@ -399,6 +399,12 @@ async def test_authorization_and_tenant_isolation(
         headers=admin_headers,
     )
     assert del_res.status_code == 200
+    # Repeated removal is idempotent
+    del_again = await async_client.delete(
+        f"/api/v1/organizations/{org_a_id}/members/{member_membership_id}",
+        headers=admin_headers,
+    )
+    assert del_again.status_code == 200
     assert (
         await async_client.get(f"/api/v1/organizations/{org_a_id}", headers=member_headers)
     ).status_code == 403
@@ -597,3 +603,50 @@ async def test_new_organization_types_and_logo_upload_security(
     assert (
         await async_client.get(f"/api/v1/organizations/{org_a['id']}/logo", headers=headers_a)
     ).status_code == 404
+
+
+@pytest.mark.anyio
+async def test_organization_request_parsing_and_validation_serialization(
+    async_client: httpx.AsyncClient,
+    cleanup_org_test_data: list[str],
+) -> None:
+    owner = await _register_owner(async_client, cleanup_org_test_data, prefix="parseowner")
+    headers = owner["headers"]
+
+    # Malformed JSON -> 400
+    bad_json = await async_client.post(
+        "/api/v1/organizations",
+        headers={**headers, "Content-Type": "application/json"},
+        content=b"{not-valid-json",
+    )
+    assert bad_json.status_code == 400
+
+    # Empty JSON body -> 400
+    empty_body = await async_client.post(
+        "/api/v1/organizations",
+        headers={**headers, "Content-Type": "application/json"},
+        content=b"",
+    )
+    assert empty_body.status_code == 400
+
+    # Unsupported Content-Type -> 415
+    unsupported = await async_client.post(
+        "/api/v1/organizations",
+        headers={**headers, "Content-Type": "application/x-www-form-urlencoded"},
+        content=b"name=Test&organization_type=MARKETING_AGENCY",
+    )
+    assert unsupported.status_code == 415
+
+    # Pydantic ValueError in validation_exception_handler -> 422 (never 500)
+    bad_campaign = await async_client.post(
+        f"/api/v1/organizations/{owner['organization']['id']}/campaigns",
+        headers=headers,
+        json={
+            "name": "Custom Objective Missing Text",
+            "objective": "CUSTOM",
+            "start_date": "2026-12-25",
+            "end_date": "2026-12-30",
+        },
+    )
+    assert bad_campaign.status_code == 422
+    assert bad_campaign.json()["detail"] == "Validation error"

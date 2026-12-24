@@ -125,7 +125,10 @@ export default function AnalyticsPage() {
   const isOwner = Boolean(myPermissions?.is_owner || myPermissions?.role === "OWNER");
   const can = (k) => isOwner || permSet.has(k);
 
-  const visibleTabs = useMemo(() => TABS.filter((t) => can(t.permission)), [isOwner, permSet]);
+  const visibleTabs = useMemo(
+    () => TABS.filter((t) => isOwner || permSet.has(t.permission)),
+    [isOwner, permSet]
+  );
 
   const [activeTab, setActiveTab] = useState("overview");
   const [preset, setPreset] = useState("30d");

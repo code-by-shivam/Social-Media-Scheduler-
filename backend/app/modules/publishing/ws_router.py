@@ -27,6 +27,12 @@ async def publishing_websocket(
     job_id: uuid.UUID | None = Query(default=None),
 ):
     """Authenticated organization-scoped WebSocket for real-time publishing updates."""
+    settings = get_settings()
+    origin = websocket.headers.get("origin")
+    if origin and origin.rstrip("/") not in settings.csrf_allowed_origins:
+        await websocket.close(code=status.WS_1008_POLICY_VIOLATION)
+        return
+
     try:
         payload = decode_access_token(token)
         user_id = uuid.UUID(str(payload["sub"]))
@@ -85,6 +91,9 @@ async def publishing_websocket(
     try:
         while True:
             data = await websocket.receive_text()
+            if len(data) > 4096:
+                await websocket.close(code=status.WS_1009_MESSAGE_TOO_BIG)
+                break
             if data.strip().lower() == "ping":
                 await websocket.send_text(json.dumps({"event_type": "pong"}))
     except WebSocketDisconnect:

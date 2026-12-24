@@ -117,7 +117,7 @@ export default function CampaignDetailsPage() {
     organizationId,
     activeTab === "Calendar" ? { ...calRange, campaign_id: campaignId } : {}
   );
-  const calEvents = calEventsData?.events || [];
+  const calEvents = useMemo(() => calEventsData?.events || [], [calEventsData]);
   const outOfRangeEvents = useMemo(() => {
     if (!campaign?.start_date || !campaign?.end_date) return [];
     return calEvents.filter(

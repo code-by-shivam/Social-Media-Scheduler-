@@ -15,7 +15,10 @@ from app.infrastructure.redis import close_redis_client, get_redis_client
 from app.main import app
 from app.modules.audit.models import AuthAuditLog, OrganizationAuditEvent
 from app.modules.organizations.models import Organization
-from app.modules.permissions.catalog import seed_permissions_and_templates
+from app.modules.permissions.catalog import (
+    PERMISSION_CATALOG,
+    seed_permissions_and_templates,
+)
 from app.modules.users.models import User
 
 TEST_PASSWORD = "StrongPassword123!"
@@ -155,18 +158,46 @@ async def test_catalog_and_template_seeding_idempotency(
     async_client: httpx.AsyncClient,
     cleanup_rbac_data: list[str],
 ) -> None:
+    expected_keys = {p.key for p in PERMISSION_CATALOG}
+    expected_categories = {p.category for p in PERMISSION_CATALOG}
+    assert len(expected_keys) == len(PERMISSION_CATALOG)
+    assert {
+        "Analytics",
+        "Approval Workflow",
+        "Audit Logs",
+        "Campaign Management",
+        "Content Management",
+        "Media Library",
+        "Notifications",
+        "Publishing and Scheduling",
+        "Reports",
+        "Social Accounts",
+        "Team Management",
+        "Workspace Management",
+    } == expected_categories
+
     async with AsyncSessionLocal() as db:
         first = await seed_permissions_and_templates(db)
         second = await seed_permissions_and_templates(db)
         await db.commit()
-        assert len(first) == 41
-        assert len(second) == 41
+        assert set(first.keys()) == expected_keys
+        assert set(second.keys()) == expected_keys
 
     owner = await _register_owner(async_client, cleanup_rbac_data, prefix="seedowner")
     cat_res = await async_client.get("/api/v1/permissions/catalog", headers=owner["headers"])
     assert cat_res.status_code == 200
-    assert len(cat_res.json()["permissions"]) == 41
-    assert len(cat_res.json()["categories"]) == 9
+    returned_keys = {p["permission_key"] for p in cat_res.json()["permissions"]}
+    assert returned_keys == expected_keys
+    assert {
+        "analytics.read",
+        "analytics.organization.read",
+        "reports.read",
+        "reports.create",
+        "posts.publish",
+        "members.permissions.manage",
+        "organization.update",
+    }.issubset(returned_keys)
+    assert len(cat_res.json()["categories"]) == len(expected_categories)
 
     tmpl_res = await async_client.get("/api/v1/permissions/templates", headers=owner["headers"])
     assert tmpl_res.status_code == 200
@@ -227,13 +258,13 @@ async def test_hierarchical_rbac_and_delegation_rules(
     )
     owner_mem_id = owner_mem_res.json()["id"]
 
-    # 1. Owner has all 41 permissions inherently
+    # 1. Owner has all catalog permissions inherently
     owner_eff = await async_client.get(
         f"/api/v1/organizations/{org_id}/permissions/me", headers=owner["headers"]
     )
     assert owner_eff.status_code == 200
     assert owner_eff.json()["is_owner"] is True
-    assert len(owner_eff.json()["permissions"]) == 41
+    assert set(owner_eff.json()["permissions"]) == {p.key for p in PERMISSION_CATALOG}
 
     # 2. Admin 1 cannot provision users (missing members.create)
     assert (

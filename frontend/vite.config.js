@@ -13,6 +13,28 @@ export default defineConfig({
   server: {
     port: 5173,
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("node_modules")) {
+            if (id.includes("recharts") || id.includes("d3-")) {
+              return "vendor-charts";
+            }
+            if (id.includes("@fullcalendar")) {
+              return "vendor-calendar";
+            }
+            if (id.includes("react-router") || id.includes("react-dom") || id.includes("/react/")) {
+              return "vendor-react";
+            }
+            if (id.includes("@tanstack/react-query") || id.includes("axios") || id.includes("zustand")) {
+              return "vendor-data";
+            }
+          }
+        },
+      },
+    },
+  },
   test: {
     environment: "jsdom",
     setupFiles: "./src/tests/setup.js",

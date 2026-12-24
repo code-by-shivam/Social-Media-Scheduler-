@@ -1,31 +1,10 @@
+import { Suspense, lazy } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { ProtectedRoute, PublicOnlyRoute } from "@/components/auth/RouteGuards";
-import AboutPage from "@/pages/public/AboutPage";
-import FAQPage from "@/pages/public/FAQPage";
 import LandingPage from "@/pages/public/LandingPage";
-import AccountPage from "@/pages/AccountPage";
-import AllPostsPage from "@/pages/AllPostsPage";
-import AnalyticsPage from "@/pages/AnalyticsPage";
-import CampaignDetailsPage from "@/pages/CampaignDetailsPage";
-import CampaignFormPage from "@/pages/CampaignFormPage";
-import CampaignsDashboardPage from "@/pages/CampaignsDashboardPage";
-import ComingSoonPage from "@/pages/ComingSoonPage";
-import ComposioCallbackPage from "@/pages/ComposioCallbackPage";
-import ContentCalendarPage from "@/pages/ContentCalendarPage";
 import CreateWorkspacePage from "@/pages/CreateWorkspacePage";
-import GoogleCompleteRegistrationPage from "@/pages/GoogleCompleteRegistrationPage";
 import LoginPage from "@/pages/LoginPage";
-import NotificationCenterPage from "@/pages/NotificationCenterPage";
-import OAuthCallbackPage from "@/pages/OAuthCallbackPage";
-import OnboardingPage from "@/pages/OnboardingPage";
-import PostComposerPage from "@/pages/PostComposerPage";
-import PublishingHistoryPage from "@/pages/PublishingHistoryPage";
-import PublishingQueuePage from "@/pages/PublishingQueuePage";
-import RealTimePublishingProgressPage from "@/pages/RealTimePublishingProgressPage";
-import RecurringPostsPage from "@/pages/RecurringPostsPage";
 import RegisterPage from "@/pages/RegisterPage";
-import ReportsPage from "@/pages/ReportsPage";
-import SocialAccountDetailPage from "@/pages/SocialAccountDetailPage";
 import SocialAccountsPage from "@/pages/SocialAccountsPage";
 import WorkspaceAuditLogsPage from "@/pages/WorkspaceAuditLogsPage";
 import WorkspaceMembersPage from "@/pages/WorkspaceMembersPage";
@@ -33,9 +12,40 @@ import WorkspaceOverviewPage from "@/pages/WorkspaceOverviewPage";
 import WorkspaceSettingsPage from "@/pages/WorkspaceSettingsPage";
 import WorkspacesPage from "@/pages/WorkspacesPage";
 
+const AboutPage = lazy(() => import("@/pages/public/AboutPage"));
+const FAQPage = lazy(() => import("@/pages/public/FAQPage"));
+const AccountPage = lazy(() => import("@/pages/AccountPage"));
+const AllPostsPage = lazy(() => import("@/pages/AllPostsPage"));
+const AnalyticsPage = lazy(() => import("@/pages/AnalyticsPage"));
+const CampaignDetailsPage = lazy(() => import("@/pages/CampaignDetailsPage"));
+const CampaignFormPage = lazy(() => import("@/pages/CampaignFormPage"));
+const CampaignsDashboardPage = lazy(() => import("@/pages/CampaignsDashboardPage"));
+const ComposioCallbackPage = lazy(() => import("@/pages/ComposioCallbackPage"));
+const ContentCalendarPage = lazy(() => import("@/pages/ContentCalendarPage"));
+const GoogleCompleteRegistrationPage = lazy(() => import("@/pages/GoogleCompleteRegistrationPage"));
+const NotificationCenterPage = lazy(() => import("@/pages/NotificationCenterPage"));
+const OAuthCallbackPage = lazy(() => import("@/pages/OAuthCallbackPage"));
+const OnboardingPage = lazy(() => import("@/pages/OnboardingPage"));
+const PostComposerPage = lazy(() => import("@/pages/PostComposerPage"));
+const PublishingHistoryPage = lazy(() => import("@/pages/PublishingHistoryPage"));
+const PublishingQueuePage = lazy(() => import("@/pages/PublishingQueuePage"));
+const RealTimePublishingProgressPage = lazy(() => import("@/pages/RealTimePublishingProgressPage"));
+const RecurringPostsPage = lazy(() => import("@/pages/RecurringPostsPage"));
+const ReportsPage = lazy(() => import("@/pages/ReportsPage"));
+const SocialAccountDetailPage = lazy(() => import("@/pages/SocialAccountDetailPage"));
+
+function RouteFallback() {
+  return (
+    <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted-foreground">
+      Loading...
+    </div>
+  );
+}
+
 export default function AppRoutes() {
   return (
-    <Routes>
+    <Suspense fallback={<RouteFallback />}>
+      <Routes>
       {/* Public marketing & informational pages */}
       <Route path="/" element={<LandingPage />} />
       <Route path="/about" element={<AboutPage />} />
@@ -135,6 +145,7 @@ export default function AppRoutes() {
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 }
