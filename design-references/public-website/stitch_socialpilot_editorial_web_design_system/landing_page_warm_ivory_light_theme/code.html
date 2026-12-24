@@ -1,0 +1,1018 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SocialPilot — Multi-Tenant Social Media Scheduler &amp; Campaign Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#2E6F40',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'light-surface': '#F4F0E6',
+        'light-on-surface': '#25241E',
+        'light-on-surface-variant': '#6C675D',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#25241E',
+        'light-surface-header': '#FFFFFF',
+        'light-surface-dark': '#1E1D18',
+        'light-on-surface-dark': '#F4EFE4',
+        'light-on-surface-dark-variant': '#B8B0A3',
+        'light-primary': '#25241E',
+        'light-on-primary': '#FFFFFF',
+        'light-accent': '#705B44',
+        'light-on-accent': '#FFFFFF',
+        'light-outline': '#D8D1C4',
+        'light-outline-subtle': '#EAE4D7',
+        'dark-surface': '#24231F',
+        'dark-on-surface': '#F4EFE4',
+        'dark-on-surface-variant': '#B8B0A3',
+        'dark-surface-container': '#302E28',
+        'dark-on-surface-container': '#F4EFE4',
+        'dark-surface-header': '#1E1D19',
+        'dark-surface-dark': '#171612',
+        'dark-on-surface-dark': '#F4EFE4',
+        'dark-on-surface-dark-variant': '#B8B0A3',
+        'dark-primary': '#D0AC80',
+        'dark-on-primary': '#1E1D19',
+        'dark-accent': '#D0AC80',
+        'dark-on-accent': '#1E1D19',
+        'dark-outline': '#454139',
+        'dark-outline-subtle': '#38352E',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'accordion-expand': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'accordion-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'accordion-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Public Navbar -->
+  <header class="sticky top-0 z-40 bg-light-surface-header dark:bg-dark-surface-header border-b border-light-outline dark:border-dark-outline transition-colors duration-surface-enter">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+      <!-- Left: Logo & Brand -->
+      <a href="#top" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent rounded-xs">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 2L11 13"></path>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight">SocialPilot</span>
+      </a>
+
+      <!-- Center: Navigation Links -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg text-light-accent dark:text-dark-accent">Home</a>
+        <a href="#features" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Features</a>
+        <a href="#how-it-works" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">How It Works</a>
+        <a href="../about-light/AboutLight.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">About</a>
+        <a href="../faq-light/FaqLight.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">FAQ</a>
+      </nav>
+
+      <!-- Right: Theme Switcher + Actions -->
+      <div class="hidden lg:flex items-center gap-gutter-md shrink-0">
+        <!-- Theme Switcher -->
+        <div role="group" aria-label="Theme switcher" class="inline-flex items-center p-1 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline">
+          <button type="button" data-theme-btn="light" aria-pressed="true" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label text-label-sm bg-light-surface-container dark:bg-transparent text-light-on-surface dark:text-dark-on-surface-variant transition-colors duration-state-change">
+            <i data-lucide="sun" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Light</span>
+          </button>
+          <button type="button" data-theme-btn="dark" aria-pressed="false" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label text-label-sm bg-transparent text-light-on-surface-variant dark:text-dark-on-surface dark:bg-dark-surface-container transition-colors duration-state-change">
+            <i data-lucide="moon" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Dark</span>
+          </button>
+          <button type="button" data-theme-btn="system" aria-pressed="false" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">
+            <i data-lucide="monitor" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>System</span>
+          </button>
+        </div>
+
+        <a href="#cta" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center px-gutter-md py-2 rounded-sm text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:text-light-accent dark:hover:text-dark-accent transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Sign In</span>
+        </a>
+        <a href="#cta" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-lg">Get Started</span>
+        </a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button type="button" id="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-page-margin pt-section-md pb-section-md lg:pt-section-lg lg:pb-section-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <h1 data-design-text-token="display-xl" class="font-headline text-display-xl text-light-on-surface dark:text-dark-on-surface text-balance">
+            Your social media. One powerful workspace.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+            Plan content, collaborate with your team, schedule posts and manage campaigns across multiple social media accounts from one centralized workspace.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#cta" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              <span data-design-text-token="label-lg">Get Started</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+            <a href="#features" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Explore Features</span>
+            </a>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Multi-tenant organization workspaces · Role-based approvals · Background scheduling
+          </p>
+        </div>
+
+        <!-- Right Product Preview -->
+        <div class="lg:col-span-7">
+          <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline shadow-sm overflow-hidden">
+            <!-- Mockup Window Header -->
+            <div class="px-gutter-lg py-3 border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-outline dark:bg-dark-outline"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-light-outline dark:bg-dark-outline"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-light-outline dark:bg-dark-outline"></span>
+                <span data-design-text-token="label-md" class="ml-gutter-sm font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Northwind Editorial · Workspace Overview</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-2 py-0.5 rounded-full border border-light-outline dark:border-dark-outline">Demonstration preview</span>
+            </div>
+
+            <!-- Mockup Body -->
+            <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+              <!-- Publishing Overview (Top Row) -->
+              <div class="md:col-span-12 grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                <div class="p-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Scheduled</span>
+                  <div data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">18</div>
+                </div>
+                <div class="p-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Awaiting Approval</span>
+                  <div data-design-text-token="title-lg" class="font-title text-title-lg text-light-accent dark:text-dark-accent tabular-nums mt-1">4</div>
+                </div>
+                <div class="p-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Active Campaigns</span>
+                  <div data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">3</div>
+                </div>
+                <div class="p-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Connected Accounts</span>
+                  <div data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">5</div>
+                </div>
+              </div>
+
+              <!-- Content Calendar Mini Grid -->
+              <div class="md:col-span-7 p-gutter-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Content Calendar · Week View</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Oct 14 – 18</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between p-2 rounded-xs bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-subtle dark:border-dark-outline-subtle">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-success"></span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Q4 Product Launch Brief</span>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Tue 09:30</span>
+                  </div>
+                  <div class="flex items-center justify-between p-2 rounded-xs bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-subtle dark:border-dark-outline-subtle">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-warning"></span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Editorial Carousel · Design Notes</span>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Wed 14:00</span>
+                  </div>
+                  <div class="flex items-center justify-between p-2 rounded-xs bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-subtle dark:border-dark-outline-subtle">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Weekly Thread · Workflow Guide</span>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Fri 11:00</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Connected Accounts & Campaign Performance -->
+              <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+                <div class="p-gutter-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle flex flex-col gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Connected Accounts</span>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">LinkedIn · Northwind</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Authorized</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Instagram · @northwind</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Authorized</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">X / Twitter · @northwind</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Authorized</span>
+                  </div>
+                </div>
+
+                <div class="p-gutter-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Campaign Progress</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-accent dark:text-dark-accent tabular-nums">12 / 16 posts</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-light-outline-subtle dark:bg-dark-outline-subtle overflow-hidden">
+                    <div class="h-full w-3/4 bg-light-accent dark:bg-dark-accent rounded-full"></div>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Q4 Autumn Campaign · Sample metrics</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Social Platforms -->
+    <section class="border-y border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-lg">
+        <div class="max-w-md flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Supported Social Platforms</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Connect and manage multiple authorized accounts per organization workspace. Supported capabilities depend on each platform&#39;s authorized API scope.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md lg:gap-gutter-xl">
+          <!-- LinkedIn -->
+          <div class="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+            <svg class="w-4 h-4 text-light-on-surface dark:text-dark-on-surface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">LinkedIn</span>
+          </div>
+          <!-- Instagram -->
+          <div class="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+            <svg class="w-4 h-4 text-light-on-surface dark:text-dark-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Instagram</span>
+          </div>
+          <!-- Facebook -->
+          <div class="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+            <svg class="w-4 h-4 text-light-on-surface dark:text-dark-on-surface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path></svg>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Facebook</span>
+          </div>
+          <!-- X / Twitter -->
+          <div class="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+            <svg class="w-4 h-4 text-light-on-surface dark:text-dark-on-surface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">X / Twitter</span>
+          </div>
+          <!-- Pinterest -->
+          <div class="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+            <svg class="w-4 h-4 text-light-on-surface dark:text-dark-on-surface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.41 0 .86-.55 2.15-.83 3.34-.24 1 .5 1.81 1.48 1.81 1.78 0 3.14-1.88 3.14-4.59 0-2.4-1.72-4.08-4.18-4.08-2.85 0-4.52 2.14-4.52 4.35 0 .86.33 1.78.75 2.28.08.1.09.19.07.29-.08.31-.25 1-.28 1.14-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.48 0 6.18 2.48 6.18 5.79 0 3.46-2.18 6.24-5.21 6.24-1.02 0-1.97-.53-2.3-1.15l-.63 2.39c-.23.87-.84 1.97-1.25 2.64.94.29 1.94.45 2.98.45 5.52 0 10-4.48 10-10S17.52 2 12 2z"></path></svg>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Pinterest</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform Features Section -->
+    <section id="features" class="max-w-7xl mx-auto px-page-margin py-section-lg">
+      <div class="max-w-2xl mb-section-sm flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+          Built for structured publishing and multi-account control
+        </h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Every module works inside your organization boundary—from drafting and team approvals to scheduled queues and exportable reporting.
+        </p>
+      </div>
+
+      <!-- Editorial Feature Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Feature 1: Post Composer (with visual preview) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-2 flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Post Composer</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+              Create common content once and customize copy, hashtags, and media per platform and authorized account before scheduling.
+            </p>
+          </div>
+          <!-- Visual Preview -->
+          <div class="p-gutter-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-accent dark:text-dark-accent">Master Draft</span>
+              <div class="p-3 rounded-xs bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-subtle dark:border-dark-outline-subtle">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Announcing our Q4 editorial calendar updates for distributed marketing teams.</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Per-Platform Overrides</span>
+              <div class="flex flex-col gap-1.5">
+                <div class="px-2.5 py-1.5 rounded-xs bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-subtle dark:border-dark-outline-subtle flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">LinkedIn</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Customized</span>
+                </div>
+                <div class="px-2.5 py-1.5 rounded-xs bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-subtle dark:border-dark-outline-subtle flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">X / Twitter</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">142 / 280 chars</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature 2: Social Account Management -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Social Account Management</h3>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-accent dark:text-dark-accent shrink-0">
+              <i data-lucide="share-2" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Connect and manage authorized social accounts from one workspace with explicit member access assignments.
+          </p>
+        </article>
+
+        <!-- Feature 3: Content Scheduling -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Content Scheduling</h3>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-accent dark:text-dark-accent shrink-0">
+              <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Publish immediately, schedule future posts, and configure recurring publications backed by reliable background queues.
+          </p>
+        </article>
+
+        <!-- Feature 4: Content Calendar -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Content Calendar</h3>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-accent dark:text-dark-accent shrink-0">
+              <i data-lucide="calendar-days" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Organize publishing activity using monthly, weekly, daily, and list views across all connected channels.
+          </p>
+        </article>
+
+        <!-- Feature 5: Campaign Management -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Campaign Management</h3>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-accent dark:text-dark-accent shrink-0">
+              <i data-lucide="folder-kanban" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Group posts around marketing objectives and track campaign progress from draft to publication.
+          </p>
+        </article>
+
+        <!-- Feature 6: Team Collaboration -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Team Collaboration</h3>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-accent dark:text-dark-accent shrink-0">
+              <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Manage members, granular permissions, social account assignments, and structured approval workflows.
+          </p>
+        </article>
+
+        <!-- Feature 7: Analytics & Reporting (with visual preview) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-2 flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Analytics and Reporting</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+              Review available performance metrics across published posts and export PDF, CSV, and Excel reports for stakeholders.
+            </p>
+          </div>
+          <div class="p-gutter-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-lg">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Published Posts</span>
+                <div data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">64</div>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Success Rate</span>
+                <div data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">98.4%</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-xs bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface">PDF</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-xs bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface">CSV</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-xs bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface">Excel</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature 8: Media Library -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Media Library</h3>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-accent dark:text-dark-accent shrink-0">
+              <i data-lucide="image" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Upload, organize, and reuse approved images and videos across campaigns without duplicating assets.
+          </p>
+        </article>
+
+        <!-- Feature 9: Real-Time Notifications -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-2 lg:col-span-2 flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Real-Time Notifications</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+                Receive live WebSocket updates for post publishing outcomes, content approval requests, and connected account status changes.
+              </p>
+            </div>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-accent dark:text-dark-accent shrink-0">
+              <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+          </header>
+        </article>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="border-y border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container">
+      <div class="max-w-7xl mx-auto px-page-margin py-section-lg">
+        <div class="max-w-2xl mb-section-sm flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface dark:text-dark-on-surface">How It Works</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            A clear five-step workflow from workspace setup to published results.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-gutter-md">
+          <div class="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-accent dark:text-dark-accent">Step 1</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Create Organization</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Set up an organization workspace.</p>
+          </div>
+          <div class="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-accent dark:text-dark-accent">Step 2</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Build Your Team</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Create member accounts and assign appropriate permissions.</p>
+          </div>
+          <div class="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-accent dark:text-dark-accent">Step 3</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Connect Social Accounts</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Authorize supported social media accounts.</p>
+          </div>
+          <div class="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-accent dark:text-dark-accent">Step 4</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Create and Schedule</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Compose content, customize posts, obtain approval when required and schedule publishing.</p>
+          </div>
+          <div class="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-accent dark:text-dark-accent">Step 5</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Analyze Results</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Track publication outcomes and supported social media metrics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Showcase Section -->
+    <section class="max-w-7xl mx-auto px-page-margin py-section-lg">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-gutter-lg mb-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface dark:text-dark-on-surface">Inside the SocialPilot Workspace</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Explore the core operational views used by teams every day. All figures shown are demonstration content.
+          </p>
+        </div>
+        <!-- Module Selector Tabs -->
+        <div role="tablist" aria-label="Product modules" class="flex flex-wrap gap-2">
+          <button type="button" role="tab" aria-selected="true" data-showcase-tab="dashboard" class="px-3.5 py-2 rounded-sm font-label text-label-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary transition-colors duration-state-change">Dashboard</button>
+          <button type="button" role="tab" aria-selected="false" data-showcase-tab="composer" class="px-3.5 py-2 rounded-sm font-label text-label-md border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change">Post Composer</button>
+          <button type="button" role="tab" aria-selected="false" data-showcase-tab="calendar" class="px-3.5 py-2 rounded-sm font-label text-label-md border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change">Content Calendar</button>
+          <button type="button" role="tab" aria-selected="false" data-showcase-tab="queue" class="px-3.5 py-2 rounded-sm font-label text-label-md border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change">Publishing Queue</button>
+          <button type="button" role="tab" aria-selected="false" data-showcase-tab="campaigns" class="px-3.5 py-2 rounded-sm font-label text-label-md border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change">Campaign Management</button>
+          <button type="button" role="tab" aria-selected="false" data-showcase-tab="analytics" class="px-3.5 py-2 rounded-sm font-label text-label-md border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change">Analytics Dashboard</button>
+        </div>
+      </div>
+
+      <!-- Consistent Mockup Frame -->
+      <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline overflow-hidden">
+        <div class="px-gutter-lg py-3 border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface flex items-center justify-between">
+          <span id="showcase-frame-title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Dashboard · Workspace Overview</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sample Workspace Data</span>
+        </div>
+
+        <!-- Panel 1: Dashboard -->
+        <div data-showcase-panel="dashboard" class="p-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <div class="md:col-span-2 flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Upcoming Queue</h3>
+            <div class="flex flex-col gap-2">
+              <div class="p-gutter-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle flex items-center justify-between">
+                <div>
+                  <div data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Editorial Newsletter Announcement</div>
+                  <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">LinkedIn, X / Twitter · Scheduled Oct 16, 10:00</div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Approved</span>
+              </div>
+              <div class="p-gutter-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle flex items-center justify-between">
+                <div>
+                  <div data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Studio Behind-the-Scenes Reel</div>
+                  <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Instagram · Pending Admin Review</div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-accent dark:text-dark-accent">Pending</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-gutter-lg rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Recent Activity</h4>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">• Post #412 published to LinkedIn</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">• Elena approved Q4 Launch Campaign</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">• Pinterest board connected</p>
+          </div>
+        </div>
+
+        <!-- Panel 2: Post Composer -->
+        <div data-showcase-panel="composer" hidden class="p-gutter-xl grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Compose Post</span>
+            <div class="p-gutter-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                Consistent publishing starts with clear team roles. Our Q4 campaign guide outlines how our editorial team structures weekly approvals.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-xs bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline">LinkedIn</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-xs bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline">Instagram</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-xs bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline">Schedule: Oct 18</span>
+            </div>
+          </div>
+          <div class="p-gutter-lg rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-accent dark:text-dark-accent">LinkedIn Preview</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Northwind Editorial · Scheduled</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Consistent publishing starts with clear team roles. Read the full breakdown in our Q4 campaign guide.
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel 3: Content Calendar -->
+        <div data-showcase-panel="calendar" hidden class="p-gutter-xl">
+          <div class="grid grid-cols-5 gap-gutter-sm">
+            <div class="p-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Mon 14</span>
+              <div class="mt-2 p-2 rounded-xs bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-subtle dark:border-dark-outline-subtle">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">LinkedIn Post</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tue 15</span>
+              <div class="mt-2 p-2 rounded-xs bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-subtle dark:border-dark-outline-subtle">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">IG Carousel</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Wed 16</span>
+            </div>
+            <div class="p-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Thu 17</span>
+              <div class="mt-2 p-2 rounded-xs bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-subtle dark:border-dark-outline-subtle">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">X Thread</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Fri 18</span>
+              <div class="mt-2 p-2 rounded-xs bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-subtle dark:border-dark-outline-subtle">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Pinterest Pin</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Publishing Queue -->
+        <div data-showcase-panel="queue" hidden class="p-gutter-xl flex flex-col gap-2">
+          <div class="p-gutter-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md">Product Release Summary · LinkedIn</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Queued · Oct 16, 09:00</span>
+          </div>
+          <div class="p-gutter-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md">Weekly Design Digest · Recurring (Every Monday)</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-accent dark:text-dark-accent">Recurring Active</span>
+          </div>
+        </div>
+
+        <!-- Panel 5: Campaign Management -->
+        <div data-showcase-panel="campaigns" hidden class="p-gutter-xl grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <div class="p-gutter-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md">Q4 Autumn Launch</h4>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">12 published · 4 scheduled · 4 platforms</p>
+          </div>
+          <div class="p-gutter-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md">Editorial Series: Team Workflows</h4>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">6 published · 2 awaiting approval</p>
+          </div>
+        </div>
+
+        <!-- Panel 6: Analytics Dashboard -->
+        <div data-showcase-panel="analytics" hidden class="p-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="p-gutter-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Publications (Sample)</span>
+            <div data-design-text-token="headline-md" class="font-headline text-headline-md mt-1 tabular-nums">128</div>
+          </div>
+          <div class="p-gutter-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Supported Impressions</span>
+            <div data-design-text-token="headline-md" class="font-headline text-headline-md mt-1 tabular-nums">42,810</div>
+          </div>
+          <div class="p-gutter-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Report Exports</span>
+            <div data-design-text-token="body-md" class="font-body text-body-md mt-1">PDF, CSV, Excel ready</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Collaboration & Organization Hierarchy -->
+    <section class="border-y border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container">
+      <div class="max-w-7xl mx-auto px-page-margin py-section-lg">
+        <div class="max-w-2xl mb-section-sm flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface dark:text-dark-on-surface">Clear organization hierarchy and permissions</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Access is scoped to your organization. Member classifications organize your team, while explicit permissions and social account assignments control what each person can do.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Organization Owner -->
+          <div class="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-xs bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary">Top-Level Authority</span>
+              <i data-lucide="shield-check" class="w-5 h-5 text-light-accent dark:text-dark-accent" aria-hidden="true"></i>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Organization Owner</h3>
+            <ul class="flex flex-col gap-2 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <li>• Manages the organization</li>
+              <li>• Creates authorized users</li>
+              <li>• Controls permissions and account access</li>
+            </ul>
+          </div>
+
+          <!-- Admin -->
+          <div class="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-xs border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface">Delegated Operations</span>
+              <i data-lucide="user-cog" class="w-5 h-5 text-light-accent dark:text-dark-accent" aria-hidden="true"></i>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Admin</h3>
+            <ul class="flex flex-col gap-2 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <li>• Manages assigned operations</li>
+              <li>• Manages members according to authorized permissions</li>
+              <li>• Reviews content when permitted</li>
+            </ul>
+          </div>
+
+          <!-- Members -->
+          <div class="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-xs border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface">Team Classifications</span>
+              <i data-lucide="users" class="w-5 h-5 text-light-accent dark:text-dark-accent" aria-hidden="true"></i>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Members</h3>
+            <ul class="flex flex-col gap-2 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <li>• Content Creator</li>
+              <li>• Marketing Team</li>
+              <li>• Business User</li>
+            </ul>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pt-2 border-t border-light-outline-subtle dark:border-dark-outline-subtle">
+              Member classifications do not automatically grant additional permissions. Capabilities depend on assigned roles, account access, and approval rules.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security and Reliability Section -->
+    <section class="max-w-7xl mx-auto px-page-margin py-section-lg">
+      <div class="max-w-2xl mb-section-sm flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface dark:text-dark-on-surface">Architectural safeguards by design</h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Built around multi-tenant isolation, explicit account authorization, and traceable publishing queues.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+        <div class="p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline flex flex-col gap-2">
+          <i data-lucide="building-2" class="w-5 h-5 text-light-accent dark:text-dark-accent" aria-hidden="true"></i>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md">Organization-scoped access</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Workspace data, social accounts, and media remain isolated within each organization tenant.</p>
+        </div>
+        <div class="p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline flex flex-col gap-2">
+          <i data-lucide="key-round" class="w-5 h-5 text-light-accent dark:text-dark-accent" aria-hidden="true"></i>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md">Role-based permissions</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Owners and authorized admins control who can draft, approve, publish, or manage accounts.</p>
+        </div>
+        <div class="p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline flex flex-col gap-2">
+          <i data-lucide="link" class="w-5 h-5 text-light-accent dark:text-dark-accent" aria-hidden="true"></i>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md">Authorized social account connections</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Accounts are linked via authorized OAuth connections without sharing raw social passwords.</p>
+        </div>
+        <div class="p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline flex flex-col gap-2">
+          <i data-lucide="check-circle-2" class="w-5 h-5 text-light-accent dark:text-dark-accent" aria-hidden="true"></i>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md">Content approval workflows</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Posts requiring review stay queued until an authorized reviewer approves them for release.</p>
+        </div>
+        <div class="p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline flex flex-col gap-2">
+          <i data-lucide="layers" class="w-5 h-5 text-light-accent dark:text-dark-accent" aria-hidden="true"></i>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md">Background publishing queues</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Scheduled and recurring posts are dispatched asynchronously through dedicated worker queues.</p>
+        </div>
+        <div class="p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline flex flex-col gap-2">
+          <i data-lucide="history" class="w-5 h-5 text-light-accent dark:text-dark-accent" aria-hidden="true"></i>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md">Publishing history and audit logs</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Track publication attempts, timestamps, and outcomes across your organization.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Landing Page FAQ Section -->
+    <section class="border-t border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container">
+      <div class="max-w-4xl mx-auto px-page-margin py-section-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div>
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface dark:text-dark-on-surface">Frequently Asked Questions</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2">
+              Quick answers about SocialPilot workspaces, accounts, and permissions.
+            </p>
+          </div>
+          <a href="../faq-light/FaqLight.html" data-design-text-token="label-lg" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-accent dark:text-dark-accent hover:underline shrink-0">
+            <span>View All FAQs</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-gutter-md">
+          <details open class="group rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline">
+            <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent rounded-md">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">What is SocialPilot?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-accordion-expand group-open:rotate-180" aria-hidden="true"></i>
+            </summary>
+            <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-light-outline-subtle dark:border-dark-outline-subtle">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                SocialPilot is a multi-tenant Social Media Scheduler and Campaign Management Platform that enables organizations to compose, approve, schedule, and analyze social media posts from a single centralized workspace.
+              </p>
+            </div>
+          </details>
+
+          <details class="group rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline">
+            <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent rounded-md">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Which social platforms are supported?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-accordion-expand group-open:rotate-180" aria-hidden="true"></i>
+            </summary>
+            <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-light-outline-subtle dark:border-dark-outline-subtle">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                SocialPilot supports connecting authorized accounts on LinkedIn, Instagram, Facebook, X / Twitter, and Pinterest.
+              </p>
+            </div>
+          </details>
+
+          <details class="group rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline">
+            <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent rounded-md">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Can I connect multiple social accounts?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-accordion-expand group-open:rotate-180" aria-hidden="true"></i>
+            </summary>
+            <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-light-outline-subtle dark:border-dark-outline-subtle">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Yes. An organization can authorize and manage multiple social media accounts across supported platforms and assign specific team members to each account.
+              </p>
+            </div>
+          </details>
+
+          <details class="group rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline">
+            <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent rounded-md">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Can I schedule posts automatically?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-accordion-expand group-open:rotate-180" aria-hidden="true"></i>
+            </summary>
+            <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-light-outline-subtle dark:border-dark-outline-subtle">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Yes. You can publish immediately, schedule posts for future dates, or configure recurring publications handled by background publishing queues.
+              </p>
+            </div>
+          </details>
+
+          <details class="group rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline">
+            <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent rounded-md">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Can my team collaborate?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-accordion-expand group-open:rotate-180" aria-hidden="true"></i>
+            </summary>
+            <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-light-outline-subtle dark:border-dark-outline-subtle">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Yes. Organization owners can create member accounts, assign them to specific social accounts, and use content approval workflows before posts are published.
+              </p>
+            </div>
+          </details>
+
+          <details class="group rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline">
+            <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent rounded-md">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">How are social account permissions managed?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-accordion-expand group-open:rotate-180" aria-hidden="true"></i>
+            </summary>
+            <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-light-outline-subtle dark:border-dark-outline-subtle">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Permissions are governed by role-based access control and explicit social account assignments configured by the Organization Owner or authorized Admins.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Call-to-Action Section -->
+    <section id="cta" class="max-w-7xl mx-auto px-page-margin py-section-lg text-center">
+      <div class="max-w-2xl mx-auto flex flex-col items-center gap-gutter-lg">
+        <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+          Bring your social media workflow together.
+        </h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Create your organization workspace to start connecting accounts, organizing campaigns, and collaborating with your team.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="#register" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg">Create Your Organization</span>
+          </a>
+          <a href="#signin" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sign In</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Charcoal Footer -->
+  <footer class="bg-light-surface-dark dark:bg-dark-surface-dark text-light-on-surface-dark dark:text-dark-on-surface-dark border-t border-dark-outline">
+    <div class="max-w-7xl mx-auto px-page-margin py-section-md flex flex-col md:flex-row justify-between gap-gutter-xl">
+      <div class="max-w-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-dark-primary text-dark-on-primary">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 2L11 13"></path>
+              <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+            </svg>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-dark">SocialPilot</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-dark-variant">
+          Multi-tenant Social Media Scheduler and Campaign Management Platform for organizations and marketing teams.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-xl">
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-dark-variant">Platform</span>
+          <a href="#features" data-design-text-token="body-sm" class="font-body text-body-sm hover:text-dark-accent">Features</a>
+          <a href="#how-it-works" data-design-text-token="body-sm" class="font-body text-body-sm hover:text-dark-accent">How It Works</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-dark-variant">Resources</span>
+          <a href="../about-light/AboutLight.html" data-design-text-token="body-sm" class="font-body text-body-sm hover:text-dark-accent">About</a>
+          <a href="../faq-light/FaqLight.html" data-design-text-token="body-sm" class="font-body text-body-sm hover:text-dark-accent">FAQ</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-dark-variant">Account</span>
+          <a href="#cta" data-design-text-token="body-sm" class="font-body text-body-sm hover:text-dark-accent">Sign In</a>
+          <a href="#cta" data-design-text-token="body-sm" class="font-body text-body-sm hover:text-dark-accent">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Theme switcher
+      const html = document.documentElement;
+      const themeBtns = document.querySelectorAll('[data-theme-btn]');
+      const applyTheme = (mode) => {
+        const isDark = mode === 'dark' || (mode === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        html.classList.toggle('dark', isDark);
+        themeBtns.forEach((btn) => {
+          const active = btn.getAttribute('data-theme-btn') === mode;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        try { localStorage.setItem('socialpilot-theme', mode); } catch (e) {}
+      };
+      themeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-theme-btn')));
+      });
+
+      // Product showcase tabs
+      const tabBtns = document.querySelectorAll('[data-showcase-tab]');
+      const panels = document.querySelectorAll('[data-showcase-panel]');
+      const frameTitle = document.getElementById('showcase-frame-title');
+      const titles = {
+        dashboard: 'Dashboard · Workspace Overview',
+        composer: 'Post Composer · Multi-Platform Drafts',
+        calendar: 'Content Calendar · Weekly Schedule',
+        queue: 'Publishing Queue · Scheduled & Recurring',
+        campaigns: 'Campaign Management · Active Objectives',
+        analytics: 'Analytics Dashboard · Exportable Metrics'
+      };
+      tabBtns.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-showcase-tab');
+          tabBtns.forEach((t) => {
+            const selected = t === tab;
+            t.setAttribute('aria-selected', selected ? 'true' : 'false');
+            t.className = selected
+              ? 'px-3.5 py-2 rounded-sm font-label text-label-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary transition-colors duration-state-change'
+              : 'px-3.5 py-2 rounded-sm font-label text-label-md border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change';
+          });
+          panels.forEach((p) => {
+            p.hidden = p.getAttribute('data-showcase-panel') !== target;
+          });
+          if (frameTitle && titles[target]) frameTitle.textContent = titles[target];
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

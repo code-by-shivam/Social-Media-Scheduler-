@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Existing Posts Dialog — SocialPilot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar-navy': '#131D2F',
+        'sidebar-navy-hover': '#1E2B42',
+        'sidebar-navy-active': '#253552',
+        'on-sidebar-navy': '#F8FAFC',
+        'on-sidebar-navy-muted': '#94A3B8',
+        'brand-primary': '#365CD8',
+        'on-brand-primary': '#FFFFFF',
+        'platform-linkedin': '#0A66C2',
+        'platform-instagram': '#C11B54',
+        'platform-facebook': '#1464CC',
+        'platform-x': '#0F172A',
+        'platform-pinterest': '#C8001E',
+        'light-primary': '#365CD8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE1FF',
+        'light-on-primary-container': '#001551',
+        'light-secondary': '#505C8C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFEFFF',
+        'light-on-secondary-container': '#212D5B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#006E2D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#002109',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#2F1500',
+        'light-info': '#006398',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#001D31',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'dark-primary': '#6989FF',
+        'dark-on-primary': '#001551',
+        'dark-primary-container': '#253E99',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#B8C4FB',
+        'dark-on-secondary': '#212D5B',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#62DF7D',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-info': '#93CCFF',
+        'dark-on-info': '#003351',
+        'dark-info-container': '#0C4A6E',
+        'dark-on-info-container': '#E0F2FE',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#070C17',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#151F32',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#283548',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-light-surface-dim text-light-on-surface font-body antialiased min-h-[1024px] flex items-center justify-center p-2xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Modal Overlay Presentation -->
+  <section role="dialog" aria-modal="true" aria-labelledby="add-posts-title" class="w-full max-w-3xl rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-xl overflow-hidden flex flex-col">
+    <header class="px-xl py-lg border-b border-light-outline-variant flex items-start justify-between gap-md">
+      <div>
+        <h1 id="add-posts-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Add Existing Posts to Campaign</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-xs">Select eligible unassociated posts for <strong>Q1 Product Launch — SocialPilot 4.0</strong>.</p>
+      </div>
+      <button type="button" aria-label="Close dialog" class="p-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </header>
+
+    <div class="p-xl flex flex-col gap-lg">
+      <!-- Search -->
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2"></i>
+        <input type="search" placeholder="Search posts by title, author, or platform..." class="w-full pl-9 pr-3 py-sm rounded border border-light-outline-variant bg-light-surface text-body-sm">
+      </div>
+
+      <!-- Selectable Table -->
+      <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="w-full overflow-x-auto rounded-md border border-light-outline-variant">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="px-md py-md w-10"><input type="checkbox" aria-label="Select all eligible" class="rounded-sm border-light-outline text-light-primary"></th>
+              <th scope="col" class="px-md py-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Post Preview</span></th>
+              <th scope="col" class="px-md py-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Author</span></th>
+              <th scope="col" class="px-md py-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Platform</span></th>
+              <th scope="col" class="px-md py-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Status</span></th>
+              <th scope="col" class="px-md py-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Association</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            <!-- Eligible & Selected -->
+            <tr aria-selected="true" class="bg-light-primary-container/20">
+              <td class="px-md py-md"><input type="checkbox" checked aria-label="Select post 1" class="rounded-sm border-light-outline text-light-primary"></td>
+              <td class="px-md py-md"><p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Customer story: How Acme scaled LinkedIn reach</p></td>
+              <td class="px-md py-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Marcus Vance</span></td>
+              <td class="px-md py-md"><span class="w-6 h-6 rounded-sm bg-platform-linkedin text-on-brand-primary inline-flex items-center justify-center text-[11px] font-bold">in</span></td>
+              <td class="px-md py-md"><span class="px-sm py-xs rounded-full bg-light-info-container text-light-on-info-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Scheduled</span></span></td>
+              <td class="px-md py-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-success">Unassigned · Eligible</span></td>
+            </tr>
+            <!-- Eligible -->
+            <tr>
+              <td class="px-md py-md"><input type="checkbox" aria-label="Select post 2" class="rounded-sm border-light-outline text-light-primary"></td>
+              <td class="px-md py-md"><p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Top 5 workflow tips for social media managers</p></td>
+              <td class="px-md py-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Priya Nair</span></td>
+              <td class="px-md py-md"><span class="w-6 h-6 rounded-sm bg-platform-x text-on-brand-primary inline-flex items-center justify-center text-[11px] font-bold">X</span></td>
+              <td class="px-md py-md"><span class="px-sm py-xs rounded-full bg-light-surface-container text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Draft</span></span></td>
+              <td class="px-md py-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-success">Unassigned · Eligible</span></td>
+            </tr>
+            <!-- Unavailable (Already in another campaign) -->
+            <tr class="bg-light-surface-container-low">
+              <td class="px-md py-md"><input type="checkbox" disabled aria-label="Unavailable post" class="rounded-sm border-light-outline bg-light-surface-container cursor-not-allowed"></td>
+              <td class="px-md py-md">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Keynote speaker lineup announcement</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-warning mt-xs">Cannot select: already assigned to &#34;Annual Brand Summit 2027&#34;</p>
+              </td>
+              <td class="px-md py-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Elena Rostova</span></td>
+              <td class="px-md py-md"><span class="w-6 h-6 rounded-sm bg-platform-instagram text-on-brand-primary inline-flex items-center justify-center text-[11px] font-bold">IG</span></td>
+              <td class="px-md py-md"><span class="px-sm py-xs rounded-full bg-light-info-container text-light-on-info-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Scheduled</span></span></td>
+              <td class="px-md py-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-warning">Locked</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Explicit Policy Callout -->
+      <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-md flex items-center gap-sm">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-light-warning shrink-0"></i>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Posts already linked to another campaign are disabled to prevent silent cross-campaign moves. Unlink them from their current campaign first if needed.
+        </p>
+      </div>
+    </div>
+
+    <footer class="px-xl py-lg border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">1 eligible post selected</span>
+      <div class="flex items-center gap-md">
+        <button type="button" class="px-lg py-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface"><span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span></button>
+        <button type="button" class="px-lg py-sm rounded bg-light-primary text-light-on-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg">Add Selected Posts</span></button>
+      </div>
+    </footer>
+  </section>
+
+
+</body></html>

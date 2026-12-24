@@ -1,0 +1,372 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-display: var(--font-serif);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-foreground: var(--brand-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-bg: var(--input-bg);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-active-foreground: var(--sidebar-active-foreground);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-axis: var(--chart-axis);
+  --color-chart-tooltip: var(--chart-tooltip);
+  --color-chart-tooltip-border: var(--chart-tooltip-border);
+
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-bg: var(--destructive-bg);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-info-foreground: var(--info-foreground);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Warm Ivory — Light Theme */
+:root {
+  --radius: 0.5rem;
+  --background: #F4F0E6;
+  --foreground: #25241E;
+  --card: #FFFFFF;
+  --card-foreground: #25241E;
+  --header: #FFFFFF;
+  --header-foreground: #25241E;
+  --popover: #FFFFFF;
+  --popover-foreground: #25241E;
+
+  --primary: #25241E;
+  --primary-foreground: #FFFFFF;
+  --primary-hover: #38362E;
+
+  --brand: #705B44;
+  --brand-hover: #5D4B37;
+  --brand-foreground: #FFFFFF;
+
+  --secondary: #EBE5D8;
+  --secondary-foreground: #25241E;
+  --muted: #ECE6D9;
+  --muted-foreground: #6C675D;
+  --accent: #EFE8DD;
+  --accent-foreground: #705B44;
+
+  --border: #D8D1C4;
+  --input: #D8D1C4;
+  --input-bg: #FFFFFF;
+  --ring: #705B44;
+
+  --sidebar: #1E1D18;
+  --sidebar-foreground: #F4EFE4;
+  --sidebar-muted: #B8B0A3;
+  --sidebar-active: #705B44;
+  --sidebar-active-foreground: #FFFFFF;
+  --sidebar-hover: #2C2A23;
+  --sidebar-border: #333028;
+
+  --chart-1: #705B44;
+  --chart-2: #0A66C2;
+  --chart-3: #15803D;
+  --chart-4: #B45309;
+  --chart-5: #A27B52;
+  --chart-grid: #E4DDD0;
+  --chart-axis: #6C675D;
+  --chart-tooltip: #FFFFFF;
+  --chart-tooltip-border: #D8D1C4;
+
+  --success: #15803D;
+  --success-bg: #ECFDF3;
+  --success-foreground: #166534;
+  --warning: #B45309;
+  --warning-bg: #FFFBEB;
+  --warning-foreground: #92400E;
+  --destructive: #B91C1C;
+  --destructive-bg: #FEF2F2;
+  --destructive-foreground: #991B1B;
+  --info: #1D4ED8;
+  --info-bg: #EFF6FF;
+  --info-foreground: #1E40AF;
+}
+
+/* Warm Charcoal — Dark Theme */
+.dark {
+  --background: #24231F;
+  --foreground: #F4EFE4;
+  --card: #302E28;
+  --card-foreground: #F4EFE4;
+  --header: #1E1D19;
+  --header-foreground: #F4EFE4;
+  --popover: #302E28;
+  --popover-foreground: #F4EFE4;
+
+  --primary: #D0AC80;
+  --primary-foreground: #1E1D19;
+  --primary-hover: #DEC09A;
+
+  --brand: #D0AC80;
+  --brand-hover: #DEC09A;
+  --brand-foreground: #1E1D19;
+
+  --secondary: #3A3730;
+  --secondary-foreground: #F4EFE4;
+  --muted: #2B2924;
+  --muted-foreground: #B8B0A3;
+  --accent: #3D372E;
+  --accent-foreground: #D0AC80;
+
+  --border: #454139;
+  --input: #454139;
+  --input-bg: #272520;
+  --ring: #D0AC80;
+
+  --sidebar: #171612;
+  --sidebar-foreground: #F4EFE4;
+  --sidebar-muted: #B8B0A3;
+  --sidebar-active: #705B44;
+  --sidebar-active-foreground: #FFFFFF;
+  --sidebar-hover: #25231D;
+  --sidebar-border: #2C2A23;
+
+  --chart-1: #D0AC80;
+  --chart-2: #60A5FA;
+  --chart-3: #4ADE80;
+  --chart-4: #FBBF24;
+  --chart-5: #B89365;
+  --chart-grid: #3A3730;
+  --chart-axis: #B8B0A3;
+  --chart-tooltip: #302E28;
+  --chart-tooltip-border: #454139;
+
+  --success: #22C55E;
+  --success-bg: #142B1E;
+  --success-foreground: #86EFAC;
+  --warning: #F59E0B;
+  --warning-bg: #2E2312;
+  --warning-foreground: #FCD34D;
+  --destructive: #EF4444;
+  --destructive-bg: #311919;
+  --destructive-foreground: #FCA5A5;
+  --info: #3B82F6;
+  --info-bg: #172336;
+  --info-foreground: #93C5FD;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.font-heading {
+  font-family: var(--font-serif);
+}
+
+/* FullCalendar theme integration */
+.fc {
+  --fc-border-color: var(--border);
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: var(--muted);
+  --fc-today-bg-color: color-mix(in srgb, var(--brand) 9%, transparent);
+  --fc-now-indicator-color: var(--brand);
+  --fc-classic-border-style: solid;
+  --fc-classic-event-padding: 0;
+  --fc-classic-event-margin-inline: 3px;
+  --fc-classic-event-margin-bottom: 3px;
+  font-family: var(--font-sans);
+}
+.fc .fc-scrollgrid {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.fc .fc-col-header-cell {
+  background-color: var(--muted);
+}
+.fc .fc-col-header-cell-cushion {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  padding: 0.65rem 0;
+}
+.fc .fc-daygrid-day-frame {
+  min-height: 112px;
+  padding: 4px;
+  transition: background-color 120ms ease-out;
+}
+.fc .fc-daygrid-day:hover .fc-daygrid-day-frame {
+  background-color: color-mix(in srgb, var(--brand) 5%, transparent);
+}
+.fc .fc-daygrid-day-top {
+  display: flex;
+  justify-content: flex-end;
+  padding: 2px 4px 4px;
+}
+.fc .fc-daygrid-day-number {
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+  width: 1.65rem;
+  height: 1.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+}
+.fc .fc-day-today .fc-daygrid-day-number {
+  background-color: var(--brand);
+  color: var(--brand-foreground);
+  font-weight: 600;
+}
+.fc .fc-day-other .fc-daygrid-day-number {
+  opacity: 0.45;
+}
+.fc .fc-daygrid-event {
+  background: transparent;
+  border: none;
+  margin: 1px 2px;
+}
+.fc .fc-daygrid-more-link {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 1px 8px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.fc .fc-timegrid-slot {
+  height: 2.75rem;
+}
+.fc .fc-timegrid-slot-label-cushion {
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.fc .fc-more-popover {
+  background-color: var(--card);
+  border-color: var(--border);
+  color: var(--card-foreground);
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 25px -5px rgba(30, 29, 24, 0.18);
+}
+
+/* FullCalendar Dark Mode (Warm Charcoal) overrides against @fullcalendar/react classicTheme */
+.dark .fc {
+  --fc-page-bg-color: var(--sidebar);
+  --fc-neutral-bg-color: var(--muted);
+  --fc-border-color: var(--border);
+  --fc-today-bg-color: color-mix(in srgb, var(--brand) 14%, transparent);
+  color: var(--foreground);
+}
+.dark .fc .fc-view-harness,
+.dark .fc .fc-scrollgrid,
+.dark .fc .fc-scrollgrid-section > td,
+.dark .fc .fc-scrollgrid-section > th,
+.dark .fc .fc-daygrid-body,
+.dark .fc .fc-daygrid-day,
+.dark .fc .fc-timegrid-body,
+.dark .fc .fc-timegrid-slot,
+.dark .fc .fc-list {
+  background-color: var(--sidebar);
+  border-color: var(--border);
+}
+.dark .fc .fc-col-header-cell {
+  background-color: var(--card);
+}
+.dark .fc .fc-col-header-cell-cushion {
+  color: var(--muted-foreground);
+}
+.dark .fc .fc-daygrid-day-number {
+  color: var(--foreground);
+}
+.dark .fc .fc-day-today {
+  background-color: color-mix(in srgb, var(--brand) 14%, transparent);
+}
+.dark .fc .fc-list-day-cushion {
+  background-color: var(--card);
+  color: var(--foreground);
+}
+.dark .fc .fc-list-event:hover td {
+  background-color: var(--muted);
+}

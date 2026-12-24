@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post Analytics Details Drawer | SocialPilot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar-navy': '#131D2F',
+        'on-sidebar-navy': '#F1F5F9',
+        'sidebar-navy-muted': '#94A3B8',
+        'sidebar-navy-hover': '#1E293B',
+        'sidebar-navy-border': '#233047',
+        'primary-accent': '#365CD8',
+        'on-primary-accent': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'linkedin': '#0A66C2',
+        'instagram': '#E1306C',
+        'facebook': '#1877F2',
+        'twitter-x': '#0F172A',
+        'pinterest': '#E60023',
+        'light-primary': '#1141BF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#365CD8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#505C8C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#212D5B',
+        'light-tertiary': '#863600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCB',
+        'light-on-tertiary-container': '#552000',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002681',
+        'dark-primary-container': '#365CD8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B8C4FB',
+        'dark-on-secondary': '#212D5B',
+        'dark-secondary-container': '#384473',
+        'dark-on-secondary-container': '#E0E4FF',
+        'dark-tertiary': '#FFB692',
+        'dark-on-tertiary': '#552000',
+        'dark-tertiary-container': '#793100',
+        'dark-on-tertiary-container': '#FFDBCB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B111E',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#111827',
+        'dark-surface-dim': '#0B111E',
+        'dark-surface-bright': '#1F2937',
+        'dark-surface-container-lowest': '#090E1A',
+        'dark-surface-container-low': '#151E30',
+        'dark-surface-container': '#1B2538',
+        'dark-surface-container-high': '#232E44',
+        'dark-surface-container-highest': '#2D3A54',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#9FACBF',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#26334D',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#2B53CF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased relative">
+  <!-- Background Context (Dimmed Table View) -->
+  <div class="min-h-[1024px] flex opacity-50 pointer-events-none select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-sidebar-navy text-on-sidebar-navy hidden lg:block p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+        <div class="w-7 h-7 rounded bg-primary-accent flex items-center justify-center text-on-primary-accent"><i data-lucide="send" class="w-4 h-4"></i></div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-sidebar-navy">SocialPilot</span>
+      </div>
+    </aside>
+    <div class="flex-1 p-gutter-lg">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Post Performance</h1>
+    </div>
+  </div>
+
+  <!-- Scrim -->
+  <div class="fixed inset-0 bg-light-on-surface/40 z-30"></div>
+
+  <!-- Slide-Over Post Analytics Details Drawer -->
+  <aside role="dialog" aria-label="Post Analytics Details" class="fixed inset-y-0 right-0 w-full max-w-xl bg-light-surface border-l border-light-outline-variant shadow-2xl z-40 flex flex-col justify-between overflow-y-auto">
+    <div class="flex flex-col">
+      <!-- Drawer Header -->
+      <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-md sticky top-0 bg-light-surface z-10">
+        <div>
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Post Analytics Details</h2>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Last synchronized: Dec 22, 2026 · 10:32 AM EST</p>
+        </div>
+        <button type="button" aria-label="Close drawer" class="p-2 rounded border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </header>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Caption & Media Preview -->
+        <section class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Campaign: 2027 Benchmark Study</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Author: Sarah Chen</span>
+          </div>
+          <div class="flex gap-gutter-md items-start">
+            <img src="images/image_1.png" alt="Post media preview" class="w-24 h-16 rounded object-cover shrink-0 border border-light-outline-variant">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-pretty">
+              Our 2027 Social Trends Benchmark Report is live! Explore how 1,200+ multi-tenant marketing teams structure approval workflows and cross-channel reporting.
+            </p>
+          </div>
+        </section>
+
+        <!-- Supported Engagement Metrics -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Supported Engagement Metrics (Combined)</h3>
+          <div class="grid grid-cols-3 gap-gutter-sm tabular-nums">
+            <div class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Impressions</p>
+              <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">48,920</p>
+            </div>
+            <div class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Reach</p>
+              <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">31,200</p>
+            </div>
+            <div class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Eng. Rate</p>
+              <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-success">6.40%</p>
+            </div>
+            <div class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Likes</p>
+              <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">840</p>
+            </div>
+            <div class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Comments</p>
+              <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">150</p>
+            </div>
+            <div class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Link Clicks</p>
+              <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">2,140</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Performance Trend Since Publish -->
+        <section class="border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">First 7 Days Performance Trend</h3>
+          <div class="w-full h-32">
+            <svg viewBox="0 0 460 110" class="w-full h-full" role="img" aria-label="7-day post performance trend">
+              <polyline fill="none" stroke="#365CD8" stroke-width="2.5" points="20,90 85,42 150,24 215,38 280,52 345,66 440,74"></polyline>
+              <circle cx="150" cy="24" r="4" fill="#365CD8"></circle>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Individual Account Publishing Results & Live Links -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Individual Account Publishing Results</h3>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="p-gutter-sm rounded border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-linkedin">LinkedIn · Acme SaaS Global</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Published Dec 14, 2026 at 09:00 AM EST</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Published</span>
+                <a href="#external-post" class="inline-flex items-center gap-1 text-primary-accent font-label text-label-md hover:underline" data-design-text-token="label-md">
+                  View post <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="p-gutter-sm rounded border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-twitter-x">X / Twitter · @acmesaas_hq</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Published Dec 14, 2026 at 09:01 AM EST</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Published</span>
+                <a href="#external-post" class="inline-flex items-center gap-1 text-primary-accent font-label text-label-md hover:underline" data-design-text-token="label-md">
+                  View post <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-end gap-gutter-sm">
+      <button type="button" class="px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg">Close</button>
+      <button type="button" class="px-gutter-md py-2 rounded bg-primary-accent text-on-primary-accent font-label text-label-lg">Export Post Report</button>
+    </footer>
+  </aside>
+
+
+</body></html>

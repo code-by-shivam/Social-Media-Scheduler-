@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pause and Resume Campaign Dialogs — SocialPilot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar-navy': '#131D2F',
+        'sidebar-navy-hover': '#1E2B42',
+        'sidebar-navy-active': '#253552',
+        'on-sidebar-navy': '#F8FAFC',
+        'on-sidebar-navy-muted': '#94A3B8',
+        'brand-primary': '#365CD8',
+        'on-brand-primary': '#FFFFFF',
+        'platform-linkedin': '#0A66C2',
+        'platform-instagram': '#C11B54',
+        'platform-facebook': '#1464CC',
+        'platform-x': '#0F172A',
+        'platform-pinterest': '#C8001E',
+        'light-primary': '#365CD8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE1FF',
+        'light-on-primary-container': '#001551',
+        'light-secondary': '#505C8C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFEFFF',
+        'light-on-secondary-container': '#212D5B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#006E2D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#002109',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#2F1500',
+        'light-info': '#006398',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#001D31',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'dark-primary': '#6989FF',
+        'dark-on-primary': '#001551',
+        'dark-primary-container': '#253E99',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#B8C4FB',
+        'dark-on-secondary': '#212D5B',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#62DF7D',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-info': '#93CCFF',
+        'dark-on-info': '#003351',
+        'dark-info-container': '#0C4A6E',
+        'dark-on-info-container': '#E0F2FE',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#070C17',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#151F32',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#283548',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-light-surface-dim text-light-on-surface font-body antialiased min-h-[1024px] p-2xl flex items-center justify-center" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <main class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-2 gap-2xl items-start">
+    <!-- Pause Campaign Dialog -->
+    <section role="alertdialog" aria-labelledby="pause-title" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-xl overflow-hidden flex flex-col">
+      <header class="px-xl py-lg border-b border-light-outline-variant flex items-center gap-md">
+        <span class="w-10 h-10 rounded-full bg-light-warning-container text-light-on-warning-container inline-flex items-center justify-center shrink-0">
+          <i data-lucide="pause-circle" class="w-5 h-5"></i>
+        </span>
+        <div>
+          <h1 id="pause-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Pause Campaign?</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Q1 Product Launch — SocialPilot 4.0</p>
+        </div>
+      </header>
+      <div class="p-xl flex flex-col gap-md">
+        <div class="grid grid-cols-2 gap-md">
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-md">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Pending Publications Held</p>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-warning tabular-nums mt-xs">6 posts</p>
+          </div>
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-md">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Currently Executing</p>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-xs">1 post</p>
+          </div>
+        </div>
+        <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-md flex items-start gap-sm">
+          <i data-lucide="info" class="w-4 h-4 text-light-info mt-0.5 shrink-0"></i>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            <strong>15 already published posts</strong> will remain live on social platforms. The 1 post currently in-flight will complete; all 6 remaining scheduled posts will be held until resumed.
+          </p>
+        </div>
+      </div>
+      <footer class="px-xl py-lg border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-end gap-md">
+        <button type="button" class="px-lg py-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface"><span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span></button>
+        <button type="button" class="px-lg py-sm rounded bg-light-warning text-light-on-warning"><span data-design-text-token="label-lg" class="font-label text-label-lg">Confirm Pause</span></button>
+      </footer>
+    </section>
+
+    <!-- Resume Campaign Dialog -->
+    <section role="alertdialog" aria-labelledby="resume-title" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-xl overflow-hidden flex flex-col">
+      <header class="px-xl py-lg border-b border-light-outline-variant flex items-center gap-md">
+        <span class="w-10 h-10 rounded-full bg-light-success-container text-light-on-success-container inline-flex items-center justify-center shrink-0">
+          <i data-lucide="play-circle" class="w-5 h-5"></i>
+        </span>
+        <div>
+          <h2 id="resume-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Resume Campaign?</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Annual Brand Summit 2027</p>
+        </div>
+      </header>
+      <div class="p-xl flex flex-col gap-md">
+        <div class="grid grid-cols-2 gap-md">
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-md">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Held Upcoming Posts</p>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums mt-xs">3 posts</p>
+          </div>
+          <div class="rounded border border-light-error-container bg-light-error-container/30 p-md">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">Missed Scheduled Posts</p>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-error tabular-nums mt-xs">2 posts</p>
+          </div>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">How should missed posts be handled?</p>
+          <label class="flex items-start gap-sm p-md rounded border border-light-primary bg-light-primary-container/20 cursor-pointer">
+            <input type="radio" name="resume-option" checked class="mt-0.5 text-light-primary">
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Move missed posts to Drafts for manual rescheduling</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Recommended. Missed posts will not be published automatically at once.</p>
+            </div>
+          </label>
+          <label class="flex items-start gap-sm p-md rounded border border-light-outline-variant bg-light-surface cursor-pointer">
+            <input type="radio" name="resume-option" class="mt-0.5 text-light-primary">
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Keep missed posts marked as Missed</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Only future held posts (3) will resume on their original schedule.</p>
+            </div>
+          </label>
+        </div>
+      </div>
+      <footer class="px-xl py-lg border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-end gap-md">
+        <button type="button" class="px-lg py-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface"><span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span></button>
+        <button type="button" class="px-lg py-sm rounded bg-light-primary text-light-on-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg">Confirm Resume</span></button>
+      </footer>
+    </section>
+  </main>
+
+
+</body></html>

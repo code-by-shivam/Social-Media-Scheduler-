@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Sound Settings | SocialPilot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-primary': '#365CD8',
+        'on-brand-primary': '#FFFFFF',
+        'sidebar-navy': '#131D2F',
+        'on-sidebar-navy': '#F1F3FF',
+        'sidebar-navy-surface': '#1E2A40',
+        'on-sidebar-navy-surface': '#D9E2FB',
+        'light-primary': '#1141BF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#365CD8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#505C8C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#212D5B',
+        'light-tertiary': '#863600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCB',
+        'light-on-tertiary-container': '#552000',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#121C2E',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D0DAF3',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FF',
+        'light-surface-container': '#E8EEFF',
+        'light-surface-container-high': '#DFE8FF',
+        'light-surface-container-highest': '#D9E2FB',
+        'light-on-surface': '#121C2E',
+        'light-surface-variant': '#E0E1F3',
+        'light-on-surface-variant': '#444654',
+        'light-outline': '#747685',
+        'light-outline-variant': '#C4C5D6',
+        'light-inverse-surface': '#273043',
+        'light-inverse-on-surface': '#ECF0FF',
+        'light-inverse-primary': '#B7C4FF',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFEDD5',
+        'light-on-warning-container': '#331200',
+        'light-info': '#006399',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#001D32',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002681',
+        'dark-primary-container': '#365CD8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B8C4FB',
+        'dark-on-secondary': '#212D5B',
+        'dark-secondary-container': '#384473',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB692',
+        'dark-on-tertiary': '#552000',
+        'dark-tertiary-container': '#793100',
+        'dark-on-tertiary-container': '#FFDBCB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#091325',
+        'dark-on-background': '#D9E2FB',
+        'dark-surface': '#091325',
+        'dark-surface-dim': '#040E1F',
+        'dark-surface-bright': '#30394D',
+        'dark-surface-container-lowest': '#040E1F',
+        'dark-surface-container-low': '#121C2E',
+        'dark-surface-container': '#162032',
+        'dark-surface-container-high': '#202A3D',
+        'dark-surface-container-highest': '#2B3548',
+        'dark-on-surface': '#D9E2FB',
+        'dark-surface-variant': '#2B3548',
+        'dark-on-surface-variant': '#C4C5D6',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#3D475B',
+        'dark-inverse-surface': '#D9E2FB',
+        'dark-inverse-on-surface': '#121C2E',
+        'dark-inverse-primary': '#2B53CF',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#C5FFCA',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#763300',
+        'dark-on-warning-container': '#FFDBCA',
+        'dark-info': '#94CCFF',
+        'dark-on-info': '#003352',
+        'dark-info-container': '#004B74',
+        'dark-on-info-container': '#CDE5FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Dark Navy Sidebar -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-sidebar-navy text-on-sidebar-navy flex flex-col justify-between border-r border-sidebar-navy-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-gutter-lg flex items-center justify-between border-b border-sidebar-navy-surface">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-brand-primary flex items-center justify-center text-on-brand-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">rocket_launch</span></div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar-navy">SocialPilot</span>
+          </div>
+          <button type="button" aria-label="Collapse sidebar" class="p-1.5 rounded text-on-sidebar-navy-surface hover:bg-sidebar-navy-surface"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span></button>
+        </div>
+        <nav aria-label="Primary navigation" class="p-gutter-md flex flex-col gap-1">
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-2 rounded text-on-sidebar-navy-surface hover:bg-sidebar-navy-surface"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Dashboard</span></a>
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-2 rounded text-on-sidebar-navy-surface hover:bg-sidebar-navy-surface"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Create Post</span></a>
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-2 rounded text-on-sidebar-navy-surface hover:bg-sidebar-navy-surface"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">article</span><span data-design-text-token="body-sm" class="font-body text-body-sm">All Posts</span></a>
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-2 rounded text-on-sidebar-navy-surface hover:bg-sidebar-navy-surface"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Content Calendar</span></a>
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-2 rounded text-on-sidebar-navy-surface hover:bg-sidebar-navy-surface"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Campaigns</span></a>
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-2 rounded text-on-sidebar-navy-surface hover:bg-sidebar-navy-surface"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Social Accounts</span></a>
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-2 rounded text-on-sidebar-navy-surface hover:bg-sidebar-navy-surface"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_library</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Media Library</span></a>
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-2 rounded text-on-sidebar-navy-surface hover:bg-sidebar-navy-surface"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule_send</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Publishing Queue</span></a>
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-2 rounded text-on-sidebar-navy-surface hover:bg-sidebar-navy-surface"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Analytics</span></a>
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-2 rounded text-on-sidebar-navy-surface hover:bg-sidebar-navy-surface"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">assessment</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Reports</span></a>
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-2 rounded text-on-sidebar-navy-surface hover:bg-sidebar-navy-surface"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Team Management</span></a>
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-2 rounded text-on-sidebar-navy-surface hover:bg-sidebar-navy-surface"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Audit Logs</span></a>
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-2 rounded bg-brand-primary text-on-brand-primary"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span></a>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-sidebar-navy-surface">
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded bg-sidebar-navy-surface">
+          <div class="w-7 h-7 rounded-full bg-brand-primary text-on-brand-primary flex items-center justify-center"><span data-design-text-token="label-sm" class="font-label text-label-sm">ER</span></div>
+          <div class="min-w-0 flex-1">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar-navy truncate">Elena Rostova</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-navy-surface opacity-80 truncate">Workspace Admin</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 px-page-margin bg-light-surface-container-lowest border-b border-light-outline-variant flex items-center justify-between sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-lg">
+          <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded border border-light-outline-variant bg-light-surface">
+            <span class="w-5 h-5 rounded-sm bg-brand-primary text-on-brand-primary inline-flex items-center justify-center"><span data-design-text-token="label-sm" class="font-label text-label-sm">A</span></span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Acme Digital Agency</span>
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">unfold_more</span>
+          </button>
+          <span role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Live updates active</span>
+          </span>
+        </div>
+        <button type="button" aria-label="Notifications, 12 unread" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+          <span aria-hidden="true" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1.5 rounded-full bg-brand-primary text-on-brand-primary inline-flex items-center justify-center tabular-nums ring-2 ring-light-surface-container-lowest"><span data-design-text-token="label-sm" class="font-label text-label-sm">12</span></span>
+        </button>
+      </header>
+
+      <main class="p-page-margin max-w-4xl w-full mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Notification Sound Settings</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Manage audio cues for incoming real-time notifications. Sounds are disabled by default.</p>
+          </div>
+          <button type="button" class="px-gutter-lg py-gutter-sm rounded bg-brand-primary text-on-brand-primary hover:bg-light-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg">Save Sound Settings</span></button>
+        </div>
+
+        <div role="tablist" aria-label="Notification settings sections" class="flex items-center gap-gutter-xs border-b border-light-outline-variant">
+          <button role="tab" aria-selected="false" class="px-gutter-lg py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface"><span data-design-text-token="label-lg" class="font-label text-label-lg">Category Preferences</span></button>
+          <button role="tab" aria-selected="false" class="px-gutter-lg py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface"><span data-design-text-token="label-lg" class="font-label text-label-lg">Automated Reminders</span></button>
+          <button role="tab" aria-selected="true" class="px-gutter-lg py-gutter-sm border-b-2 border-brand-primary text-light-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg">Sound Settings</span></button>
+        </div>
+
+        <!-- Sound Controls Card -->
+        <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest divide-y divide-light-outline-variant">
+          <!-- Enable notification sound (Disabled by default) -->
+          <div class="p-gutter-xl flex items-center justify-between gap-gutter-lg">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-10 h-10 rounded bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_off</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-gutter-sm">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Enable notification sound</h2>
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Off by default</span></span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Play a subtle chime when a new real-time notification arrives while SocialPilot is open.</p>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="Enable notification sound" class="relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent bg-light-outline-variant"><span class="inline-block h-5 w-5 translate-x-0 rounded-full bg-light-surface-container-lowest shadow-sm"></span></button>
+          </div>
+
+          <!-- Test Sound & Mute Options -->
+          <div class="p-gutter-xl flex items-center justify-between gap-gutter-lg">
+            <div>
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Preview &amp; Quick Mute</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Test audio output in your current browser session or mute all notification sounds immediately.</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low shrink-0">
+                <span class="material-symbols-outlined text-[18px] text-brand-primary" aria-hidden="true">volume_up</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Test Sound</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications_paused</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Mute All</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Browser Audio & Refresh Behavior Notice -->
+        <section class="p-gutter-lg rounded-md bg-light-info-container text-light-on-info-container flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <div class="flex flex-col gap-1">
+            <p data-design-text-token="title-sm" class="font-title text-title-sm">Browser Audio &amp; Page Refresh Policy</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm">
+              Modern browsers restrict autoplay until you interact with the page. Notification sounds only trigger for new real-time events and never play for historical notifications loaded during a page refresh.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
