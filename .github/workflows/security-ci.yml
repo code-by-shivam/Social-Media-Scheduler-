@@ -71,9 +71,17 @@ jobs:
             --format requirements-txt \
             --output-file /tmp/backend-requirements.txt
 
-      - name: Run pip-audit
+            - name: Run pip-audit
         run: |
+          args=()
+
+          if [[ "$(date -u +%F)" < "2027-01-08" ]]; then
+            echo "Temporary exception: CVE-2026-137940"
+            args+=(--ignore-vuln CVE-2026-137940)
+          fi
+
           uvx --python 3.12 pip-audit \
             --no-deps \
             --disable-pip \
+            "${args[@]}" \
             -r /tmp/backend-requirements.txt

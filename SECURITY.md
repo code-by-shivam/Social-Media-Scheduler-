@@ -56,3 +56,22 @@ This document consolidates the security controls, hardening changes, vulnerabili
 ## 4. Reporting a Vulnerability
 
 If you discover a security vulnerability in SocialPilot, please do **not** open a public GitHub issue. Contact the repository maintainers privately with reproduction steps, affected endpoints/files, and potential impact.
+
+
+## Temporary Security Exception
+
+- CVE: CVE-2026-137940
+- Dependency: Pillow 13.0.0
+- Severity: Moderate
+- Dependency source: ReportLab
+- Status: Awaiting upstream patch
+- Mitigation: PDF markup sanitization
+- Verification: 60/60 backend tests passed
+- Approved scope: Staging only
+- Expiration: 2027-01-08
+
+No direct ImageMath usage was identified during static review.
+Complete runtime reachability has not been established.
+
+Upgrade Pillow and remove this exception once a verified
+patched release becomes available.

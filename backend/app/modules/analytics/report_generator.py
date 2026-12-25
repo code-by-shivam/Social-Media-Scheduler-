@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from typing import Any
 import uuid
-
+from xml.sax.saxutils import escape
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 from reportlab.lib import colors
@@ -19,6 +19,10 @@ from app.integrations.analytics.capabilities import METRIC_DEFINITIONS
 from app.modules.analytics.models import AnalyticsReport, ReportFormat
 
 _FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+def sanitize_pdf_text(value: Any) -> str:
+    return escape(str(value)) if value is not None else ""
+
 
 
 def sanitize_spreadsheet_cell(value: Any) -> Any:
@@ -262,10 +266,17 @@ def _build_pdf_bytes(snapshot: dict[str, Any]) -> bytes:
     )
 
     story = [
-        Paragraph(f"SocialPilot — {snapshot.get('report_name', 'Analytics Report')}", title_style),
         Paragraph(
-            f"Organization: {snapshot.get('organization_name', '')} | "
-            f"Period: {snapshot.get('date_from')} to {snapshot.get('date_to')} ({snapshot.get('timezone', 'UTC')})",
+            f"SocialPilot — "
+            f"{sanitize_pdf_text(snapshot.get('report_name', 'Analytics Report'))}",
+            title_style,
+        ),
+        Paragraph(
+            f"Organization: "
+            f"{sanitize_pdf_text(snapshot.get('organization_name', ''))} | "
+            f"Period: {sanitize_pdf_text(snapshot.get('date_from'))} "
+            f"to {sanitize_pdf_text(snapshot.get('date_to'))} "
+            f"({sanitize_pdf_text(snapshot.get('timezone', 'UTC'))})",
             sub_style,
         ),
         Paragraph("KPI Summary", h2_style),
@@ -320,11 +331,24 @@ def _build_pdf_bytes(snapshot: dict[str, Any]) -> bytes:
 
     # Coverage notes & definitions
     story.append(Paragraph("Data Coverage & Metric Definitions", h2_style))
-    for note in snapshot.get("coverage_notes") or ["All available authorized data included."]:
-        story.append(Paragraph(f"• {note}", styles["Normal"]))
+    for note in snapshot.get("coverage_notes") or [
+        "All available authorized data included."
+    ]:
+        story.append(
+            Paragraph(
+                f"• {sanitize_pdf_text(note)}",
+                styles["Normal"],
+            )
+        )
     story.append(Spacer(1, 8))
     for key, desc in METRIC_DEFINITIONS.items():
-        story.append(Paragraph(f"<b>{key}:</b> {desc}", styles["Normal"]))
+        story.append(
+            Paragraph(
+                f"<b>{sanitize_pdf_text(key)}:</b> "
+                f"{sanitize_pdf_text(desc)}",
+                styles["Normal"],
+            )
+        )
 
     doc.build(story, onFirstPage=_add_pdf_page_number, onLaterPages=_add_pdf_page_number)
     return buf.getvalue()
