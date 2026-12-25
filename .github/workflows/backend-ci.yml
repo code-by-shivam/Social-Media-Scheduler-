@@ -1,0 +1,77 @@
+name: Backend CI
+
+on:
+  workflow_call:
+
+jobs:
+  backend-testing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      postgres:
+        image: postgres:17.2-alpine
+        env:
+          POSTGRES_USER: socialpilot_user
+          POSTGRES_PASSWORD: ci_test_password
+          POSTGRES_DB: socialpilot_test_db
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      redis:
+        image: redis:7.4-alpine
+        ports:
+          - 6381:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      APP_ENV: development
+      DEBUG: "false"
+
+      DATABASE_URL: postgresql+psycopg://socialpilot_user:ci_test_password@127.0.0.1:5434/socialpilot_test_db
+
+      REDIS_URL: redis://127.0.0.1:6381/3
+      CELERY_BROKER_URL: redis://127.0.0.1:6381/4
+      CELERY_RESULT_BACKEND: redis://127.0.0.1:6381/5
+
+      JWT_SECRET_KEY: ci-test-only-jwt-secret-key-not-for-production
+      JWT_ALGORITHM: HS256
+
+      FRONTEND_URL: http://localhost:5173
+      FRONTEND_PUBLIC_URL: http://localhost:5173
+      AUTH_COOKIE_SECURE: "false"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+
+      - name: Setup Python
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync --locked --group dev
+
+      - name: Run database migrations
+        run: uv run --locked alembic upgrade head
+
+      - name: Run backend tests
+        run: uv run --locked pytest tests/ -v

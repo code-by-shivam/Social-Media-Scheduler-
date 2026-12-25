@@ -11,3 +11,6 @@ permissions:
 jobs:
   frontend:
     uses: ./.github/workflows/frontend-ci.yml
+
+  backend:
+    uses: ./.github/workflows/backend-ci.yml
