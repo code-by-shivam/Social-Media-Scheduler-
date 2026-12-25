@@ -17,3 +17,7 @@ jobs:
 
   security:
     uses: ./.github/workflows/security-ci.yml
+
+  docker:
+    needs: [frontend, backend, security]
+    uses: ./.github/workflows/docker-ci.yml

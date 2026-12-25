@@ -1,0 +1,36 @@
+name: Docker CI
+
+on:
+  workflow_call:
+
+jobs:
+  docker-build:
+    name: Docker Build - ${{ matrix.service }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [frontend, backend]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Build Docker image
+        run: |
+          docker build --pull \
+            -t socialpilot-${{ matrix.service }}:${{ github.sha }} \
+            ./${{ matrix.service }}
+
+      - name: Scan Docker image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: image
+          image-ref: socialpilot-${{ matrix.service }}:${{ github.sha }}
+          format: table
+          severity: 'HIGH,CRITICAL'
+          ignore-unfixed: false
+          scanners: 'vuln,secret'
+          exit-code: '1'
