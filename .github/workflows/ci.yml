@@ -9,18 +9,5 @@ permissions:
   contents: read
 
 jobs:
-  verify-project:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-
-      - name: Verify pipeline
-        run: echo "SocialPilot CI Pipeline Started"
-
-      - name: Verify project structure
-        run: |
-          test -d frontend
-          test -d backend
-          ls -la
+  frontend:
+    uses: ./.github/workflows/frontend-ci.yml
