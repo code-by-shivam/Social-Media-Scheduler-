@@ -71,7 +71,7 @@ jobs:
             --format requirements-txt \
             --output-file /tmp/backend-requirements.txt
 
-            - name: Run pip-audit
+      - name: Run pip-audit
         run: |
           args=()
 
